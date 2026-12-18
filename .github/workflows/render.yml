@@ -1,0 +1,42 @@
+name: Render video
+on:
+  workflow_dispatch:
+    inputs:
+      video:
+        description: "Folder name under videos/"
+        required: true
+        default: romer
+  push:
+    paths: ["videos/*/READY"]
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 240
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - name: Pick video folder
+        run: echo "VIDEO=${{ github.event.inputs.video || 'romer' }}" >> $GITHUB_ENV
+      - name: Setup
+        run: ./setup.sh "$VIDEO"
+      - name: Narration
+        working-directory: videos/${{ env.VIDEO }}
+        run: python3 render.py tts
+      - name: Render shots (2 processes)
+        working-directory: videos/${{ env.VIDEO }}
+        run: |
+          python3 render.py 0 2 & python3 render.py 1 2 & wait
+      - name: Assemble
+        working-directory: videos/${{ env.VIDEO }}
+        run: ./assemble.sh "video.mp4"
+      - name: Thumbnail and Shorts
+        working-directory: videos/${{ env.VIDEO }}
+        run: python3 thumb.py && python3 shorts.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ${{ env.VIDEO }}
+          path: |
+            videos/${{ env.VIDEO }}/video.mp4
+            videos/${{ env.VIDEO }}/Thumbnail*.jpg
+            videos/${{ env.VIDEO }}/shorts/*.mp4

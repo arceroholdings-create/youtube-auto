@@ -1,0 +1,9 @@
+# Daily Denmark video pipeline (notes for future runs)
+Dirs: /root/emp (map engine eng.py, c50m.json/c10m.json, Empire video), /root/bt (Bluetooth video; bteng.py: scenes fort/rune/stone/net), /root/rm (Romer video; rmeng.py: scene orbit; copy of this layout = template). TTS models in /root/tts.
+New video = copy /root/rm to /root/<new>, rewrite <new>script.py (S = list of (kind, params, narration); helpers M() map, SL() slam, O() orbit; kinds: map, slam, num, timeline, flag, fort, rune, stone, net, orbit; map shots auto-split at >25 words), edit render.py import line, then:
+  python3 render.py tts            # kokoro bm_george speed 1.14 -> a/*.wav + meta.json (~6-10 min)
+  python3 render.py 0 2 & python3 render.py 1 2   # parallel render of v/*.mp4 (~12 min)
+  concat v.txt/a.txt, loudnorm I=-14, aac -> final mp4 (see earlier commands: ffmpeg concat demuxer -c copy, audio loudnorm, mux -c:v copy)
+  python3 thumb.py ; python3 shorts.py   # shorts.py: SH dict of 3 segments via rg(startText,endText), adds title + SUBSCRIBE CTA
+Rules: script file must not be called script.py (clashes with /root/long/script.py). Text near bottom is clamped at y~962 (captions area). Check contact sheets of mid-frames for overlapping labels before delivering (labels of nearby marks overlap -> drop labels).
+Topics already done: seasons, pterosaur, empire, Harald Bluetooth, Ole Romer. Channel = about Denmark; videos >10 min, new visual every <=10 s, English AI voice, 3 Shorts with subscribe CTA, thumbnail.
