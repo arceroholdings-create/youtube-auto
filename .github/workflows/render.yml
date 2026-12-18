@@ -6,6 +6,10 @@ on:
         description: "Folder name under videos/"
         required: true
         default: romer
+      limit:
+        description: "Test mode: only render the first N shots (empty = full video)"
+        required: false
+        default: ""
   push:
     paths: ["videos/*/READY"]
 jobs:
@@ -17,7 +21,9 @@ jobs:
       - uses: actions/setup-python@v5
         with: { python-version: "3.12" }
       - name: Pick video folder
-        run: echo "VIDEO=${{ github.event.inputs.video || 'romer' }}" >> $GITHUB_ENV
+        run: |
+          echo "VIDEO=${{ github.event.inputs.video || 'romer' }}" >> $GITHUB_ENV
+          echo "LIMIT=${{ github.event.inputs.limit }}" >> $GITHUB_ENV
       - name: Setup
         run: ./setup.sh "$VIDEO"
       - name: Narration
@@ -32,7 +38,9 @@ jobs:
         run: ./assemble.sh "video.mp4"
       - name: Thumbnail and Shorts
         working-directory: videos/${{ env.VIDEO }}
-        run: python3 thumb.py && python3 shorts.py
+        run: |
+          python3 thumb.py
+          if [ -z "$LIMIT" ]; then python3 shorts.py; fi
       - uses: actions/upload-artifact@v4
         with:
           name: ${{ env.VIDEO }}

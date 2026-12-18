@@ -4,6 +4,7 @@ import numpy as np, cv2, soundfile as sf
 from eng import *
 import rmeng
 from rmscript import S
+S=S[:int(os.environ.get('LIMIT') or len(S))]
 os.makedirs('a',exist_ok=True); os.makedirs('v',exist_ok=True)
 def tts():
     from kokoro_onnx import Kokoro
