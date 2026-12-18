@@ -20,12 +20,18 @@ jobs:
     timeout-minutes: 240
     steps:
       - uses: actions/checkout@v4
+        with: { fetch-depth: 2 }
       - uses: actions/setup-python@v5
         with: { python-version: "3.12" }
       - name: Pick video folder
         run: |
-          echo "VIDEO=${{ github.event.inputs.video || 'romer' }}" >> $GITHUB_ENV
-          echo "LIMIT=${{ github.event.inputs.limit }}" >> $GITHUB_ENV
+          V="${{ github.event.inputs.video }}"
+          if [ -z "$V" ]; then V=$(git diff --name-only HEAD~1 HEAD | grep -E '^videos/[^/]+/READY$' | head -1 | cut -d/ -f2); fi
+          [ -n "$V" ] || { echo "no video folder"; exit 1; }
+          L="${{ github.event.inputs.limit }}"
+          if [ -z "$L" ] && [ -f "videos/$V/LIMIT" ]; then L=$(cat "videos/$V/LIMIT"); fi
+          echo "VIDEO=$V" >> $GITHUB_ENV
+          echo "LIMIT=$L" >> $GITHUB_ENV
       - name: Setup
         run: ./setup.sh "$VIDEO"
       - name: Narration
@@ -38,6 +44,10 @@ jobs:
       - name: Assemble
         working-directory: videos/${{ env.VIDEO }}
         run: ./assemble.sh "video.mp4"
+      - name: Contact sheets
+        working-directory: videos/${{ env.VIDEO }}
+        run: |
+          for a in 0 32 64 96 128; do python3 render.py sheet $a $((a+32)) || true; done
       - name: Thumbnail and Shorts
         working-directory: videos/${{ env.VIDEO }}
         run: |
@@ -49,11 +59,12 @@ jobs:
           path: |
             videos/${{ env.VIDEO }}/video.mp4
             videos/${{ env.VIDEO }}/Thumbnail*.jpg
+            videos/${{ env.VIDEO }}/sheet*.jpg
             videos/${{ env.VIDEO }}/shorts/*.mp4
       - name: Publish outputs to branch out
         run: |
           D=videos/${{ env.VIDEO }}
-          mkdir -p /tmp/out && cp "$D"/video.mp4 "$D"/Thumbnail*.jpg /tmp/out/ 2>/dev/null || true
+          mkdir -p /tmp/out && cp "$D"/video.mp4 "$D"/Thumbnail*.jpg "$D"/sheet*.jpg /tmp/out/ 2>/dev/null || true
           [ -d "$D/shorts" ] && cp "$D"/shorts/*.mp4 /tmp/out/ || true
           cd /tmp/out && git init -q -b out && git add -A
           git -c user.name=github-actions -c user.email=actions@github.com commit -qm "outputs ${{ env.VIDEO }} $GITHUB_RUN_ID"
