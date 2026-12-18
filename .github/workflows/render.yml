@@ -53,6 +53,19 @@ jobs:
         run: |
           python3 thumb.py
           if [ -z "$LIMIT" ]; then python3 shorts.py; fi
+      - name: Upload to YouTube (only if secrets and meta.json exist)
+        if: env.LIMIT == ''
+        env:
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          YT_REFRESH_TOKEN_DENMARK: ${{ secrets.YT_REFRESH_TOKEN_DENMARK }}
+          YT_REFRESH_TOKEN_FINANCE: ${{ secrets.YT_REFRESH_TOKEN_FINANCE }}
+        run: |
+          D=videos/${{ env.VIDEO }}
+          if [ -f "$D/meta.json" ]; then
+            pip install -q google-api-python-client google-auth
+            python3 youtube/upload.py "$D" || echo "upload failed (see log)"
+          else echo "no meta.json, skipping upload"; fi
       - uses: actions/upload-artifact@v4
         with:
           name: ${{ env.VIDEO }}

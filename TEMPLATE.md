@@ -12,3 +12,7 @@
 6. Commit and push with a videos/<slug>/READY file: the workflow renders (60-90 min) and publishes to branch `out`.
    Optional videos/<slug>/LIMIT (a number) renders only the first N shots as a test and skips Shorts.
 Paths: setup.sh symlinks /root/{long,emp,bt,real} to the repo and /root/rm to videos/<slug>, so scripts keep using /root/... paths.
+7. YouTube upload: also write videos/<slug>/meta.json (the workflow uploads automatically once the YT_* secrets exist):
+   {"channel":"denmark","title":"...","description":"... Narrated with an AI voice ...","tags":["..."],
+    "shorts":[{"title":"...","description":"..."},{...},{...}]}   (shorts in the order of shorts/Short 1..3)
+   Uploads from an unaudited API project end up PRIVATE; the user makes them public in YouTube Studio.
