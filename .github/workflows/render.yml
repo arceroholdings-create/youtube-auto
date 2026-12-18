@@ -12,6 +12,8 @@ on:
         default: ""
   push:
     paths: ["videos/*/READY"]
+permissions:
+  contents: write
 jobs:
   render:
     runs-on: ubuntu-latest
@@ -48,3 +50,11 @@ jobs:
             videos/${{ env.VIDEO }}/video.mp4
             videos/${{ env.VIDEO }}/Thumbnail*.jpg
             videos/${{ env.VIDEO }}/shorts/*.mp4
+      - name: Publish outputs to branch out
+        run: |
+          D=videos/${{ env.VIDEO }}
+          mkdir -p /tmp/out && cp "$D"/video.mp4 "$D"/Thumbnail*.jpg /tmp/out/ 2>/dev/null || true
+          [ -d "$D/shorts" ] && cp "$D"/shorts/*.mp4 /tmp/out/ || true
+          cd /tmp/out && git init -q -b out && git add -A
+          git -c user.name=github-actions -c user.email=actions@github.com commit -qm "outputs ${{ env.VIDEO }} $GITHUB_RUN_ID"
+          git push -f "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}" out
