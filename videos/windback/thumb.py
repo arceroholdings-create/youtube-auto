@@ -7,14 +7,15 @@ Fn=lambda s:ImageFont.truetype('/usr/share/fonts/opentype/inter/InterDisplay-Bla
 im=None
 try:
     from aiface import portrait
-    im=portrait("cinematic photo of a surprised excited male wind turbine engineer in orange hi-vis jacket and white hard hat, mouth open in amazement, "
-                "standing on the right side of the frame, offshore wind farm and stormy sea behind him, dramatic golden light, sharp focus, empty space on the left",seed=7)
+    im=portrait("photorealistic close-up portrait of a shocked amazed male wind engineer, face in sharp focus looking straight at the camera, mouth open, "
+                "orange hi-vis jacket and white hard hat, face and shoulders filling the right half of the frame, blurred offshore wind turbines and stormy sea behind, "
+                "dramatic bright rim light, empty space on the left",seed=11)
 except Exception as e: print('aiface failed',e)
 print('AI PORTRAIT' if im is not None else 'FALLBACK GRAPHIC')
 if im is not None:
     img=im.resize((W,H),Image.LANCZOS).convert('RGBA')
-    sh=np.array(img).astype(np.float32); g=np.clip(1-np.arange(W)/(W*.62),0,1)[None,:,None]
-    sh[...,:3]*=(1-.78*g); img=Image.fromarray(sh.astype(np.uint8))
+    sh=np.array(img).astype(np.float32); g=np.clip(1-np.arange(W)/(W*.55),0,1)[None,:,None]
+    sh[...,:3]*=(1-.6*g); img=Image.fromarray(sh.astype(np.uint8))
 else:
     yy,xx=np.mgrid[0:H,0:W]; t=yy/H
     bg=np.zeros((H,W,3),np.float32); bg[...]=np.array([60,30,10])[None,None]*(1-t[...,None])+np.array([10,24,48])[None,None]*t[...,None]

@@ -3,7 +3,7 @@
 set -e
 python3 - <<'PY'
 import json
-n=len(json.load(open('meta.json')))
+n=len(json.load(open('durs.json')))
 open('v.txt','w').write(''.join(f"file 'v/{i:03d}.mp4'\n" for i in range(n)))
 open('a.txt','w').write(''.join(f"file 'a/{i:03d}.wav'\n" for i in range(n)))
 PY

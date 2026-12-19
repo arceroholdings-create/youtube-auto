@@ -13,7 +13,7 @@ def tts():
         x,sr=k.create(t,voice='af_heart',speed=1.0,lang='en-us')
         x=np.concatenate([np.zeros(1800),x,np.zeros(3000)]).astype(np.float32); n=math.ceil(len(x)/800); x=np.pad(x,(0,n*800-len(x)))
         sf.write(f'a/{i:03d}.wav',x,sr); M.append(n)
-    json.dump(M,open('meta.json','w'))
+    json.dump(M,open('durs.json','w'))
     d=[n/30 for n in M]; print(len(S),'shots',round(sum(d)/60,2),'min; max',round(max(d),1),[ (i,round(x,1)) for i,x in enumerate(d) if x>10])
 def frame(i,f,M):
     kind,P,text=S[i]; n=M[i]; dur=n/30; t=f/30; u=f/max(1,n-1)
@@ -41,7 +41,7 @@ if __name__=='__main__':
     cmd=sys.argv[1]
     if cmd=='tts': tts()
     else:
-        M=json.load(open('meta.json'))
+        M=json.load(open('durs.json'))
         if cmd=='sheet':
             a,b=int(sys.argv[2]),int(sys.argv[3]); ims=[]
             for i in range(a,min(b,len(S))):
