@@ -1,0 +1,11 @@
+__pycache__/
+videos/*/a/
+videos/*/v/
+videos/*/shorts/
+videos/*/*.mp4
+videos/*/*.m4a
+videos/*/v.txt
+videos/*/a.txt
+videos/*/durs.json
+videos/*/sheet*.jpg
+videos/*/Thumbnail*.jpg

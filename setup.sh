@@ -3,7 +3,7 @@
 set -e
 W=$(pwd)
 sudo mkdir -p /root /root/tts; sudo chmod 755 /root; sudo chmod 777 /root/tts
-for d in long emp bt real; do sudo ln -sfn "$W/$d" /root/$d; done
+for d in long emp bt real fin; do sudo ln -sfn "$W/$d" /root/$d; done
 sudo ln -sfn "$W/videos/$1" /root/rm
 sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg fonts-inter libcairo2 >/dev/null
 pip install -q numpy opencv-python-headless cairocffi soundfile kokoro-onnx shapely pillow

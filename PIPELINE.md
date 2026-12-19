@@ -7,3 +7,6 @@ New video = copy /root/rm to /root/<new>, rewrite <new>script.py (S = list of (k
   python3 thumb.py ; python3 shorts.py   # shorts.py: SH dict of 3 segments via rg(startText,endText), adds title + SUBSCRIBE CTA
 Rules: script file must not be called script.py (clashes with /root/long/script.py). Text near bottom is clamped at y~962 (captions area). Check contact sheets of mid-frames for overlapping labels before delivering (labels of nearby marks overlap -> drop labels).
 Topics already done: seasons, pterosaur, empire, Harald Bluetooth, Ole Romer, windback (Denmark offshore wind comeback, 2026-12-19). Channel = about Denmark; videos >10 min, new visual every <=10 s, English AI voice, 3 Shorts with subscribe CTA, thumbnail.
+
+## Finance videos done (channel "finance", alternate history / news; newest last)
+- southsea (history) 2026-12-19: The South Sea Bubble (1720). Next finance video: news.

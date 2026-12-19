@@ -1,0 +1,14 @@
+{
+ "channel": "finance",
+ "kind": "history",
+ "title": "The South Sea Bubble: A Stock That Rose 8x, Then Lost 88%",
+ "description": "In 1720, the South Sea Company's share price rose about eightfold in a few months, then collapsed. Here is how a debt swap, easy credit and political favours created Britain's first great stock market crash, and what it still teaches us today.",
+ "tags": ["South Sea Bubble", "financial history", "stock market crash", "economic history", "bubbles", "1720", "Isaac Newton", "national debt", "Bank of England", "speculation", "money explained"],
+ "privacy": "public",
+ "category": "27",
+ "shorts": [
+  {"title": "How the South Sea debt swap worked", "description": "A clever 1711 idea: swap government IOUs for shares in a new company. Here is how the scheme was meant to work."},
+  {"title": "The lending loop that fed the South Sea Bubble", "description": "The company lent money to buy its own shares, which pushed the price up and let it lend even more."},
+  {"title": "The South Sea Bubble crash: down almost 90%", "description": "In a few months in 1720, the share price fell from about 1,050 pounds to about 124. This is how fast it unravelled."}
+ ]
+}

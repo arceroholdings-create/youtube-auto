@@ -27,3 +27,27 @@ NOTE (2026-12-19): render.py/assemble.sh must keep shot durations in `durs.json`
 
 ## Descriptions (user rule, 2026-12-19)
 meta.json "description" and every Short's description: 1-3 short sentences saying what the video is about and why to watch it. NO sources list, NO URLs, NO "no investment advice" line, and NO mention of AI, AI voice, AI-generated imagery or synthetic anything. Tags are fine. (This overrides any earlier instruction to write "Narrated with an AI voice".)
+
+## Finance channel (from 2026-12-19) - separate channel, meta.json "channel":"finance"
+Upload uses secret YT_REFRESH_TOKEN_FINANCE (youtube/upload.py picks the token from meta.json "channel"). Never create anything on YouTube by hand.
+Concept: English explainers about MONEY. Videos ALTERNATE between two kinds: `history` (economic/financial history: bubbles, crashes, currencies, banks, debt)
+and `news` (a recent economic/financial news story explained: what happened, why, what it means; verify every figure with web search, name no stock tips).
+Always explanations, NEVER investment advice (say so once, near the end of the video; NOT in the descriptions). Kind of the next video = the opposite of the
+"kind" in the newest videos/*/meta.json with "channel":"finance" (see "Finance videos done" in PIPELINE.md).
+- Voice: kokoro `am_michael`, speed 1.0 (set in fin/fineng.py; Danish Future uses af_heart). Conversational, contractions, short sentences, numbers spelled out for TTS.
+- Length: > 10:15 (render.py tts exits with FAIL otherwise; aim for ~11-12 min = about 1850-2000 words). One shot <= 26 words (~10 s) so a visual changes at least every 10 s.
+- New video: `cp -r videos/finance_tpl videos/<slug>` (slug = one lowercase word, no hyphen), delete nothing else, then write 4 files in it:
+  1. `<slug>script.py` (exactly one *script.py per folder): `from finhelp import *` then `S = finish([...shots...])`. Copy the structure of videos/southsea/southseascript.py.
+     Shot helpers (fin/finhelp.py): SL slam (big words), N number counter (gold=True = coins), B bars, LN/LC line chart (several shots can continue one chart via k0/k1),
+     FL flow diagram, ST list that builds up, CP two cards, BB bubble (pop=seconds), TL timeline (<=5 events, short labels), M map (nodk is on by default).
+     Keep slam rows short (<= ~18 characters at size 100). Mix kinds: never more than 2 identical kinds in a row where avoidable.
+  2. `meta.json`: {"channel":"finance","kind":"history"|"news","title","description","tags","privacy":"public","category":"27","shorts":[3 x {"title","description"}]}
+     description and Short descriptions: 1-3 SHORT sentences; NO sources, NO URLs, NO investment-advice line, NO mention of AI.
+  3. `shorts.json`: 3 entries {"name":"1 ...","title":["ROW1","ROW2"] (<=14 chars per row),"from":"text in first shot","to":"text in last shot"}; each Short is a contiguous run of shots (30-60 s).
+  4. `thumb.json`: AI portrait prompt (person on the RIGHT, space on the left), seed, big left text lines, optional burst.
+  Do NOT edit render.py / shorts.py / thumb.py / assemble.sh unless fixing a bug (they are generic; shot durations stay in durs.json).
+- Check before pushing: `python3 -c` import the script (prints words/min estimate), then locally (pip install cairocffi shapely soundfile kokoro-onnx; model files in /root/tts, symlinks as in setup.sh incl. /root/fin and /root/rm -> the video folder):
+  `python3 render.py tts` (about 10 min; must print >= 10.25 min), then a contact sheet `python3 render.py sheet 0 32` etc. and LOOK at it for overlapping text.
+- Publish: commit everything incl. an empty `READY` file in the LAST commit and push to main; the workflow renders (60-90 min), uploads when secrets exist, and publishes to branch `out`.
+- Thumbnails: aiface only works on the runner (no network in the Claude sandbox), so the sandbox always shows the fallback graphic.
+- Finance outputs are published to branch `out-finance` (Denmark outputs stay on `out`), so the two nightly runs cannot overwrite each other. Commit message contains "outputs <slug>".

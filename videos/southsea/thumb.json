@@ -1,0 +1,5 @@
+{"prompt": "photorealistic close-up portrait of a shocked amazed 18th century London merchant in a powdered wig and dark velvet coat, face in sharp focus looking straight at the camera, mouth wide open, face and shoulders filling the right half of the frame, blurred candlelit coffee house with paper share certificates flying in the air behind, dramatic warm rim light, empty space on the left",
+ "seed": 21,
+ "lines": [["8X", 330, "gold"], ["THEN", 150, "white"], ["-88%", 260, "red"]],
+ "burst": ["1720", "SOUTH SEA"],
+ "theme": "bubble"}

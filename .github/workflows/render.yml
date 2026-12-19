@@ -79,6 +79,7 @@ jobs:
           D=videos/${{ env.VIDEO }}
           mkdir -p /tmp/out && cp "$D"/video.mp4 "$D"/Thumbnail*.jpg "$D"/sheet*.jpg /tmp/out/ 2>/dev/null || true
           [ -d "$D/shorts" ] && cp "$D"/shorts/*.mp4 /tmp/out/ || true
-          cd /tmp/out && git init -q -b out && git add -A
+          BR=out; if [ -f "$D/meta.json" ] && grep -q '"channel": *"finance"' "$D/meta.json"; then BR=out-finance; fi
+          cd /tmp/out && git init -q -b "$BR" && git add -A
           git -c user.name=github-actions -c user.email=actions@github.com commit -qm "outputs ${{ env.VIDEO }} $GITHUB_RUN_ID"
-          git push -f "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}" out
+          git push -f "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}" "$BR"
