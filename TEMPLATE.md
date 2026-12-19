@@ -24,3 +24,6 @@ Channel topic: Denmark's FUTURE - current engineering, technology, energy and in
 - meta.json "channel" stays "denmark" (same Danish Future style channel) unless told otherwise.
 
 NOTE (2026-12-19): render.py/assemble.sh must keep shot durations in `durs.json`, NOT `meta.json` (that name is reserved for the upload metadata; the old romer template overwrote it and crashed upload.py). Copy videos/windback instead of videos/romer for new videos.
+
+## Descriptions (user rule, 2026-12-19)
+meta.json "description" and every Short's description: 1-3 short sentences saying what the video is about and why to watch it. NO sources list, NO URLs, NO "no investment advice" line, and NO mention of AI, AI voice, AI-generated imagery or synthetic anything. Tags are fine. (This overrides any earlier instruction to write "Narrated with an AI voice".)
