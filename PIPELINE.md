@@ -6,4 +6,4 @@ New video = copy /root/rm to /root/<new>, rewrite <new>script.py (S = list of (k
   concat v.txt/a.txt, loudnorm I=-14, aac -> final mp4 (see earlier commands: ffmpeg concat demuxer -c copy, audio loudnorm, mux -c:v copy)
   python3 thumb.py ; python3 shorts.py   # shorts.py: SH dict of 3 segments via rg(startText,endText), adds title + SUBSCRIBE CTA
 Rules: script file must not be called script.py (clashes with /root/long/script.py). Text near bottom is clamped at y~962 (captions area). Check contact sheets of mid-frames for overlapping labels before delivering (labels of nearby marks overlap -> drop labels).
-Topics already done: seasons, pterosaur, empire, Harald Bluetooth, Ole Romer. Channel = about Denmark; videos >10 min, new visual every <=10 s, English AI voice, 3 Shorts with subscribe CTA, thumbnail.
+Topics already done: seasons, pterosaur, empire, Harald Bluetooth, Ole Romer, windback (Denmark offshore wind comeback, 2026-12-19). Channel = about Denmark; videos >10 min, new visual every <=10 s, English AI voice, 3 Shorts with subscribe CTA, thumbnail.
