@@ -16,3 +16,9 @@ Paths: setup.sh symlinks /root/{long,emp,bt,real} to the repo and /root/rm to vi
    {"channel":"denmark","title":"...","description":"... Narrated with an AI voice ...","tags":["..."],
     "shorts":[{"title":"...","description":"..."},{...},{...}]}   (shorts in the order of shorts/Short 1..3)
    Uploads from an unaudited API project end up PRIVATE; the user makes them public in YouTube Studio.
+
+## Danish Future concept (from 2026-12-19)
+Channel topic: Denmark's FUTURE - current engineering, technology, energy and infrastructure (energy islands, offshore wind, Fehmarn link, green hydrogen, robots, biotech, defence tech...), grounded in verified facts, no hype.
+- Voice: kokoro `af_heart`, `speed=1.0`, `lang='en-us'` (change in render.py `k.create(...)`; the old history videos used bm_george 1.14). Narration should sound conversational and human: contractions, short sentences, a question now and then. Keep a new visual every ~10 s and over 10 minutes total.
+- Thumbnail: use `youtube/aiface.py` (`from aiface import portrait`, add `sys.path.insert(0, '../../youtube')`) to get a free AI photo of a person (prompt it with the topic: e.g. engineer in hi-vis, researcher, worker, shocked/excited expression, cinematic light) as the background, then add short wild text, a starburst and the waving Dannebrog flag. Person on the right, text on the left, nothing important in the bottom 6 %. If portrait() returns None fall back to the old flag/graphic thumbnail.
+- meta.json "channel" stays "denmark" (same Danish Future style channel) unless told otherwise.
