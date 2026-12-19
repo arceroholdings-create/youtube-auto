@@ -1,0 +1,24 @@
+name: AI image test
+on:
+  push:
+    paths: ["aitest/RUN"]
+permissions:
+  contents: write
+jobs:
+  t:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Fetch free AI portraits
+        run: |
+          mkdir -p /tmp/o
+          P="photorealistic%20portrait%20of%20a%20Danish%20engineer%20in%20hi-vis%20jacket%20and%20hard%20hat%2C%20shocked%20excited%20expression%2C%20offshore%20wind%20farm%20behind%2C%20cinematic%20lighting"
+          for m in flux turbo; do
+            curl -sS -L -m 120 -o /tmp/o/pollinations_$m.jpg -w "pollinations $m %{http_code} %{size_download}\n" "https://image.pollinations.ai/prompt/$P?width=1280&height=720&model=$m&nologo=true&seed=7" || true
+          done
+          ls -la /tmp/o; file /tmp/o/*
+      - name: Publish to branch aiout
+        run: |
+          cd /tmp/o && git init -q -b aiout && git add -A
+          git -c user.name=gh -c user.email=a@b.c commit -qm "ai test $GITHUB_RUN_ID"
+          git push -f "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}" aiout
