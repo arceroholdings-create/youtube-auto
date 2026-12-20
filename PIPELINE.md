@@ -9,4 +9,5 @@ Rules: script file must not be called script.py (clashes with /root/long/script.
 Topics already done: seasons, pterosaur, empire, Harald Bluetooth, Ole Romer, windback (Denmark offshore wind comeback, 2026-12-19). Channel = about Denmark; videos >10 min, new visual every <=10 s, English AI voice, 3 Shorts with subscribe CTA, thumbnail.
 
 ## Finance videos done (channel "finance", alternate history / news; newest last)
-- southsea (history) 2026-12-19: The South Sea Bubble (1720). Next finance video: news.
+- southsea (history) 2026-12-19: The South Sea Bubble (1720).
+- fedhike (news) 2026-12-20: The Fed's 9 Dec 2026 rate hike to 4-4.25% and why central banks are tightening. Next finance video: history.

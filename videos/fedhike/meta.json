@@ -1,0 +1,14 @@
+{
+ "channel": "finance",
+ "kind": "news",
+ "title": "Why the Fed Raised Interest Rates Again (And Who Feels It)",
+ "description": "On December 9, 2026, the Federal Reserve raised its key interest rate for the second time this year. Here is what happened, why central banks are tightening again, who feels it, and what is still uncertain.",
+ "tags": ["Federal Reserve", "interest rates", "Fed rate hike", "inflation", "December 2026", "economy explained", "central banks", "Kevin Warsh", "money explained", "economic news", "Bank of England", "ECB"],
+ "privacy": "public",
+ "category": "27",
+ "shorts": [
+  {"title": "How a Fed rate hike actually works", "description": "The Fed sets one short-term rate, and the rest of the economy adjusts around it. Here is the chain reaction in under a minute."},
+  {"title": "Who really feels a Fed rate hike?", "description": "Borrowers, savers, home buyers, businesses and governments are all touched differently. A quick tour with simple examples."},
+  {"title": "The real interest rate: why 4.25% may not be tight", "description": "Subtract inflation from the interest rate and you get a very different picture. A rough sum that explains a lot."}
+ ]
+}

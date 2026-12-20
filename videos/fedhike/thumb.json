@@ -1,0 +1,5 @@
+{"prompt": "photorealistic close-up portrait of a serious worried middle-aged central bank official in a dark suit and tie, face in sharp focus looking straight at the camera, tense expression, face and shoulders filling the right half of the frame, blurred marble government hall behind with a glowing red upward arrow on a screen, dramatic cool rim light, cinematic, empty space on the left",
+ "seed": 12,
+ "lines": [["4.25%", 300, "gold"], ["RATES UP", 150, "white"], ["AGAIN?", 230, "red"]],
+ "burst": ["DEC 9", "FED HIKE"],
+ "theme": "chart"}
