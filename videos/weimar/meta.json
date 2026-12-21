@@ -1,0 +1,14 @@
+{
+ "channel": "finance",
+ "kind": "history",
+ "title": "When 1 Dollar Cost 4 Trillion Marks: Germany's Hyperinflation of 1923",
+ "description": "In 1923, prices in Germany rose so fast that money lost its value by the hour. Here is how war debts, reparations and the printing press led to hyperinflation, and how a new currency stopped it.",
+ "tags": ["hyperinflation", "Weimar Republic", "German hyperinflation", "1923", "financial history", "economic history", "inflation explained", "reparations", "Ruhr occupation", "Rentenmark", "money explained"],
+ "privacy": "public",
+ "category": "27",
+ "shorts": [
+  {"title": "How big is a trillion? Germany 1923", "description": "In under a year, the price of one US dollar rose from about 18,000 marks to 4.2 trillion. Here is how fast prices were moving."},
+  {"title": "The Ruhr occupation that broke the mark", "description": "In January 1923, French and Belgian troops entered the Ruhr. Berlin answered by paying idle workers, and the printing presses did the rest."},
+  {"title": "How Germany ended hyperinflation in 1923", "description": "A new bank, a hard limit on new money and a fresh currency. This is how Germany stopped prices from exploding."}
+ ]
+}

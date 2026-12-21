@@ -1,0 +1,5 @@
+{"prompt": "photorealistic close-up portrait of a stunned shocked German man in his forties in a 1920s wool coat and flat cap, face in sharp focus looking straight at the camera, mouth open in disbelief, holding a huge bundle of banknotes against his chest, face and shoulders filling the right half of the frame, blurred 1923 Berlin street with a shop window behind, dramatic warm rim light, cinematic, empty space on the left",
+ "seed": 23,
+ "lines": [["$1 =", 200, "white"], ["4.2", 300, "gold"], ["TRILLION", 150, "red"]],
+ "burst": ["1923", "GERMANY"],
+ "theme": "bubble"}
