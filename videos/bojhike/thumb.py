@@ -45,7 +45,7 @@ y = 70
 for s, sz, c in CFG['lines']:
     y += int(sz * .86); used = text(60, y, s, sz, COL[c], sw=max(6, sz // 28)); y += int(used * .12) + 24
 if CFG.get('burst'):
-    sx, sy = 1010, 850
+    sx, sy = 1700, 250
     pts = [(sx + (170 if i % 2 == 0 else 132) * math.cos(i * math.pi / 14), sy + (170 if i % 2 == 0 else 132) * math.sin(i * math.pi / 14)) for i in range(28)]
     d = ImageDraw.Draw(img); d.polygon(pts, fill=(255, 214, 0), outline=(0, 0, 0), width=8)
     d.text((sx, sy - 26), CFG['burst'][0], font=Fn(84), fill=(200, 16, 46), anchor='mm'); d.text((sx, sy + 48), CFG['burst'][1], font=Fn(36), fill=(10, 10, 10), anchor='mm')
