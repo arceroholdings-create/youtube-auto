@@ -1,0 +1,14 @@
+{
+ "channel": "finance",
+ "kind": "news",
+ "title": "Why Japan Just Raised Interest Rates to a 31-Year High",
+ "description": "On December 18, 2026, the Bank of Japan raised its key rate to 1.5%, the highest since 1995. Here is what happened, why the weak yen is part of the story, who feels it, and what is still uncertain.",
+ "tags": ["Bank of Japan", "BOJ rate hike", "Japan interest rates", "yen", "weak yen", "carry trade", "inflation", "December 2026", "economy explained", "central banks", "economic news", "money explained", "Kazuo Ueda"],
+ "privacy": "public",
+ "category": "27",
+ "shorts": [
+  {"title": "Why a weak yen pushes up prices in Japan", "description": "Japan imports most of its energy, and those imports are priced in dollars. Here is how a weaker currency feeds into everyday prices."},
+  {"title": "The carry trade explained in one minute", "description": "Borrow cheaply in one currency, earn more in another. That is the carry trade, and it helps explain the yen's slide and one very bad day in 2024."},
+  {"title": "Japan and the US just stepped in to buy yen", "description": "In July 2026 the two governments bought yen together for the first time since 2011. What intervention is, and what it can and cannot do."}
+ ]
+}

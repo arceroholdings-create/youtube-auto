@@ -11,4 +11,5 @@ Topics already done: seasons, pterosaur, empire, Harald Bluetooth, Ole Romer, wi
 ## Finance videos done (channel "finance", alternate history / news; newest last)
 - southsea (history) 2026-12-19: The South Sea Bubble (1720).
 - fedhike (news) 2026-12-20: The Fed's 9 Dec 2026 rate hike to 4-4.25% and why central banks are tightening. Next finance video: history.
-- weimar (history) 2026-12-21: German hyperinflation of 1923 (reparations, Ruhr occupation, Rentenmark fix). Next finance video: news.
+- weimar (history) 2026-12-21: German hyperinflation of 1923 (reparations, Ruhr occupation, Rentenmark fix).
+- bojhike (news) 2026-12-22: The Bank of Japan's 18 Dec 2026 hike to 1.5% (31-year high), weak yen, July joint US-Japan intervention, carry trade. Next finance video: history.

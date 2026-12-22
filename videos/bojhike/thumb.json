@@ -1,0 +1,5 @@
+{"prompt": "photorealistic close-up portrait of a serious middle-aged Japanese central bank governor in a dark suit and tie, face in sharp focus looking straight at the camera, tense focused expression, face and shoulders filling the right half of the frame, blurred modern Tokyo financial district at dusk behind with a glowing red yen symbol on a screen, dramatic cool rim light, cinematic, empty space on the left",
+ "seed": 18,
+ "lines": [["1.5%", 300, "gold"], ["JAPAN HIKES", 130, "white"], ["31-YEAR HIGH", 130, "red"]],
+ "burst": ["DEC 18", "BOJ HIKE"],
+ "theme": "chart"}
