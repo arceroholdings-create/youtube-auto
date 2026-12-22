@@ -226,7 +226,10 @@ class Pen:
         elif name == 'gold':
             for bx, by in ((-90, 0), (90, 0), (0, -75)):
                 s.shape(P([(bx - 85, by), (bx - 55, by - 70), (bx + 55, by - 70), (bx + 85, by)]), COIN, INK, w)
-        if label: s.text(label, x, y + 62 * k, max(30, 46 * k), INK, halo=PAPER)
+        if label:
+            sz = max(30, 46 * k); wd = s.width(label, sz)
+            s.rect(x - wd / 2 - 18, y + 62 * k - sz, wd + 36, sz * 1.38, 'ffffff', INK, 6)      # sign, so no line runs through it
+            s.text(label, x, y + 62 * k, sz, INK)
 
 
 def paper(c, wd, ht, seed=5):
