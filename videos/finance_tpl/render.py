@@ -5,6 +5,7 @@ sys.path.insert(0, '/root/emp'); sys.path.insert(0, '/root/fin'); sys.path.inser
 import numpy as np, cv2, soundfile as sf
 from eng import *
 import fineng
+from sketch import Pen
 _sc = glob.glob('*script.py'); assert len(_sc) == 1, f'need exactly one *script.py, found {_sc}'
 S = importlib.import_module(_sc[0][:-3]).S
 S = S[:int(os.environ.get('LIMIT') or len(S))]
@@ -32,10 +33,11 @@ def frame(i, f, M):
     for ch in chunks:
         q = p + (dur - .2) * len(ch) / tot
         if p <= t < q:
-            ls = ch.split('\n'); c = o.c; c.select_font_face('Inter'); c.set_font_size(38)
-            wd = max(c.text_extents(l)[4] for l in ls); h = len(ls) * 48 + 14; top = 1072 - h
-            o.rect(960 - wd / 2 - 18, top, wd + 36, h, '000000', .6)
-            for k, l in enumerate(ls): o.text(l, 960, top + 42 + k * 48, 38, 'ffffff', shadow=False)
+            ls = ch.split('\n'); c = o.c; c.select_font_face('Comic Relief'); c.set_font_size(38)
+            wd = max(c.text_extents(l)[4] for l in ls); h = len(ls) * 48 + 14; top = 1068 - h
+            o.rect(960 - wd / 2 - 22, top - 4, wd + 44, h + 8, '1c1b22', 1)
+            o.rect(960 - wd / 2 - 18, top, wd + 36, h, 'ffffff', 1)
+            for k, l in enumerate(ls): Pen(c).text(l, 960, top + 42 + k * 48, 38, bold=False)
         p = q
     o.s.flush(); return out
 def render(i, M):

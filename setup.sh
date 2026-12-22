@@ -10,3 +10,5 @@ pip install -q numpy opencv-python-headless cairocffi soundfile kokoro-onnx shap
 B=https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.0
 [ -f /root/tts/kokoro-v1.0.onnx ] || curl -sL -o /root/tts/kokoro-v1.0.onnx $B/kokoro-v1.0.onnx
 [ -f /root/tts/voices-v1.0.bin ] || curl -sL -o /root/tts/voices-v1.0.bin $B/voices-v1.0.bin
+# hand-drawn font for the finance channel
+mkdir -p "$HOME/.fonts" && cp "$W"/fin/fonts/*.ttf "$HOME/.fonts/" && fc-cache -f >/dev/null

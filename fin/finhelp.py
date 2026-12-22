@@ -5,11 +5,17 @@ import sys; sys.path.insert(0, '/root/fin'); sys.path.insert(0, '/root/emp')
 from fineng import *
 import math
 
-FD = {'United Kingdom': ('2a5f4f', .3)}
+FD = {'United Kingdom': ('69b578', .3)}
 def dr(v, k=.9): return (v[0], v[1], v[2] * k)
 def M(text, v0, v1=None, **kw):
     kw.setdefault('nodk', True); kw.setdefault('fills', FD)
     return ('map', dict(v0=v0, v1=v1 or dr(v0), **kw), text)
+def SC(text, say=None, **kw):
+    """story scene: characters + speech bubble + prop. kw: who ('host'|'penny'), mood (happy|worried|shocked|think|smug),
+    pose (stand|point|pointl|shrug|cheer), other={'who','mood','pose'}, prop (bank|house|bag|bills|debt|chip|globe|factory|
+    ship|fire|oil|gold), prop_label, title"""
+    if say: kw['say'] = say
+    return ('talk', kw, text)
 def SL(text, rows, **kw): return ('slam', dict(rows=rows, **kw), text)
 def N(text, top, to, fmt, bot, col=ORG, dur=2.8, **kw): return ('num', dict(top=top, to=to, fmt=fmt, bot=bot, dur=dur, col=col, **kw), text)
 def B(text, top, items, **kw): return ('bars', dict(top=top, items=items, **kw), text)

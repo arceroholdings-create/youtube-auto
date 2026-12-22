@@ -5,9 +5,10 @@ Each Short ends with a spoken subscribe call and a SUBSCRIBE end card. Output: s
 import sys, os, json, math, subprocess, textwrap, glob, importlib
 sys.path.insert(0, '/root/emp'); sys.path.insert(0, '/root/fin'); sys.path.insert(0, os.getcwd())
 import numpy as np, cv2, soundfile as sf
-from PIL import Image, ImageDraw, ImageFont
+import cairocffi as C
 from kokoro_onnx import Kokoro
 import fineng
+from sketch import Pen, paper, INK
 _sc = glob.glob('*script.py'); assert len(_sc) == 1, _sc
 S = importlib.import_module(_sc[0][:-3]).S
 CFG = json.load(open('shorts.json'))
@@ -15,7 +16,6 @@ FPS = 30; W, H = 1080, 1920; SR = 24000
 K = Kokoro('/root/tts/kokoro-v1.0.onnx', '/root/tts/voices-v1.0.bin'); os.makedirs('shorts', exist_ok=True)
 CTA_ROWS = ['WANT MORE MONEY', 'STORIES EXPLAINED?']
 CTA_SAY = "Want more money stories, explained simply? Subscribe to the channel, and I'll see you in the next one."
-def F(n, s): return ImageFont.truetype(f'/usr/share/fonts/opentype/inter/InterDisplay-{n}.otf', s)
 def fi(txt, after=0):
     r = [i for i, s in enumerate(S) if i >= after and txt in s[2]]
     assert r, f'text not found in script: {txt!r}'; return r[0]
@@ -23,11 +23,25 @@ def say(t):
     a, sr = K.create(t, voice=fineng.VOICE, speed=fineng.SPEED, lang='en-us'); return np.concatenate([a, np.zeros(int(SR * .25))])
 def lines(d, y, rows, font, fills, stroke):
     for i, r in enumerate(rows): d.text((W / 2, y + i * font.size * 1.12), r, font=font, fill=fills[i % len(fills)], anchor='ma', stroke_width=stroke, stroke_fill=(0, 0, 0))
+def surf():
+    a = np.zeros((H, W, 4), np.uint8)
+    s = C.ImageSurface(C.FORMAT_ARGB32, W, H, data=memoryview(a).cast('B'), stride=W * 4)
+    return a, s, C.Context(s)
+def rgba(a):
+    """cairo's premultiplied BGRA -> straight RGBA"""
+    al = a[..., 3:].astype(np.float32); rgb = a[..., 2::-1].astype(np.float32)
+    rgb = np.where(al > 0, rgb * 255 / np.maximum(al, 1), 0)
+    return np.dstack([np.clip(rgb, 0, 255).astype(np.uint8), a[..., 3]])
 def layer(title=None, cap=None):
-    im = Image.new('RGBA', (W, H)); d = ImageDraw.Draw(im)
-    if title: lines(d, 240, title, F('Black', 104), [(255, 255, 255), (255, 210, 0)], 10)
-    if cap: lines(d, 1360, textwrap.wrap(cap, 24), F('Bold', 66), [(255, 255, 255)], 8)
-    return np.array(im)
+    a, s, c = surf(); p = Pen(c)
+    if title:
+        for i, r in enumerate(title):
+            y = 300 + i * 140
+            if i == 1: p.marker(W / 2, y - 38, min(1000, p.width(r, 112)) + 50, 108)
+            p.text(r, W / 2, y, 112, maxw=980, halo=None if i == 1 else 'fbf6e9')
+    if cap:
+        for i, r in enumerate(textwrap.wrap(cap, 24)): p.text(r, W / 2, 1420 + i * 80, 64, maxw=1000, halo='ffffff')
+    s.flush(); return rgba(a)
 def over(base, ov):
     ys = np.where(ov[..., 3].any(1))[0]
     if len(ys) == 0: return
@@ -39,11 +53,16 @@ def frames(i):
         ok, f = c.read()
         if not ok: break
         yield f
+_PAPER = None
+def paper_bg():
+    global _PAPER
+    if _PAPER is None:
+        a, s, c = surf(); paper(c, W, H); s.flush(); _PAPER = a[..., :3].copy()
+    return _PAPER
 def compose(f):
-    bg = cv2.resize(f[:, 656:1264], (135, 240)); bg = cv2.GaussianBlur(bg, (0, 0), 7)
-    out = cv2.resize((bg * .45).astype(np.uint8), (W, H))
+    out = paper_bg().copy()
     g = cv2.resize(f[:962], (1080, 541), interpolation=cv2.INTER_AREA)
-    out[660:1201] = g; out[652:660] = (0, 210, 255); out[1201:1209] = (0, 210, 255); return out
+    out[660:1201] = g; out[650:660] = (34, 27, 28); out[1201:1211] = (34, 27, 28); return out
 def chunks(text, dur):
     w = text.split(); parts = []; cur = []
     for x in w:
@@ -53,19 +72,16 @@ def chunks(text, dur):
     tot = sum(map(len, parts)); t = 0
     for p in parts: t += dur * len(p) / tot; yield t, p
 def cta(t):
-    im = Image.new('RGB', (W, H), (10, 22, 30)); d = ImageDraw.Draw(im)
-    for k in range(18):
-        a = k * math.pi / 9 + t * .5; d.polygon([(540, 960), (540 + 1600 * math.cos(a), 960 + 1600 * math.sin(a)), (540 + 1600 * math.cos(a + .16), 960 + 1600 * math.sin(a + .16))], fill=(16, 38, 46))
-    rx = 190 * abs(math.cos(t * 2.4)) + 14           # spinning coin
-    d.ellipse([540 - rx, 300, 540 + rx, 640], fill=(255, 210, 0), outline=(190, 140, 0), width=12)
-    if rx > 120: d.text((540, 470), '£', font=F('Black', 230), fill=(150, 100, 0), anchor='mm')
-    lines(d, 720, CTA_ROWS, F('Black', 84), [(255, 255, 255), (255, 210, 0)], 9)
-    s = 1 + .06 * math.sin(t * 8); w, h = int(380 * s), int(96 * s)
-    d.rounded_rectangle([540 - w, 1170 - h, 540 + w, 1170 + h], radius=50, fill=(225, 20, 30), outline='white', width=8)
-    d.text((540, 1170), 'SUBSCRIBE', font=F('Black', int(100 * s)), fill='white', anchor='mm')
-    ay = 1345 + abs(math.sin(t * 6)) * 40
-    d.polygon([(540, ay), (470, ay + 90), (515, ay + 90), (515, ay + 190), (565, ay + 190), (565, ay + 90), (610, ay + 90)], fill=(255, 210, 0))
-    return np.array(im)[:, :, ::-1]
+    a, s, c = surf(); paper(c, W, H); p = Pen(c, t)
+    p.marker(W / 2, 505, 900, 110)
+    p.text(CTA_ROWS[0], W / 2, 390, 90, maxw=980); p.text(CTA_ROWS[1], W / 2, 540, 90, maxw=980)
+    k = 1 + .05 * math.sin(t * 8)
+    p.rect(540 - 390 * k, 700 - 100 * k, 780 * k, 200 * k, 'd92d2d', INK, 10)
+    p.text('SUBSCRIBE', W / 2, 735, 100 * k, 'ffffff')
+    y = 835 + abs(math.sin(t * 6)) * 30
+    p.arrow((540, y + 190), (540, y), INK, 16, 60)
+    p.penny(540, 1680, 1.6, 'happy', 'cheer', t)
+    s.flush(); return a[..., :3].copy()
 for sh in CFG:
     name, title = sh['name'], sh['title']; a0 = fi(sh['from']); idx = list(range(a0, fi(sh['to'], a0) + 1))
     tmp = 'shorts/tmp.mp4'

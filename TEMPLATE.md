@@ -30,24 +30,43 @@ meta.json "description" and every Short's description: 1-3 short sentences sayin
 
 ## Finance channel (from 2026-12-19) - separate channel, meta.json "channel":"finance"
 Upload uses secret YT_REFRESH_TOKEN_FINANCE (youtube/upload.py picks the token from meta.json "channel"). Never create anything on YouTube by hand.
-Concept: English explainers about MONEY. Videos ALTERNATE between two kinds: `history` (economic/financial history: bubbles, crashes, currencies, banks, debt)
-and `news` (a recent economic/financial news story explained: what happened, why, what it means; verify every figure with web search, name no stock tips).
+Concept (updated 2026-12-22): English explainers about MONEY, drawn like a cartoon, modelled on the FORMAT of @CasuallyFinance
+(tense current-economy topics, hand-drawn explainer, simple charts). Take the format only: never copy their characters, thumbnails, titles or script.
+TOPICS: the big economic worry of the moment (debt, AI spending boom, housing, markets, central banks, inflation, currencies, trade, jobs), with enough
+history to explain how we got here. Videos still ALTERNATE: `news` = such a story from the last ~2 weeks; `history` = an older crash/bubble/crisis that
+clearly mirrors a worry people have today (say the link in the hook). Verify every figure with web search; no stock tips.
+TITLES: short, curious, a bit dramatic ("Nobody Wants to Pay This Bill", "Japan's Cheap Money Is Ending") but TRUE and backed by the video; no invented crisis.
 Always explanations, NEVER investment advice (say so once, near the end of the video; NOT in the descriptions). Kind of the next video = the opposite of the
 "kind" in the newest videos/*/meta.json with "channel":"finance" (see "Finance videos done" in PIPELINE.md).
+
+### The drawn style (fin/sketch.py + fin/fineng.py)
+- Cream paper, thick wobbly marker lines, two recurring characters of our own: `penny` (gold coin with face and red boots, reacts) and `host`
+  (stick figure with green flat cap and square glasses, explains). Do not invent new recurring characters and do not add dark backgrounds.
+- `SC(text, say=None, who=, mood=, pose=, other={'who','mood','pose'}, prop=, prop_label=, title=)` is the story scene. AT LEAST 40% of all shots must be SC,
+  including the first shot and most transitions, so it plays like a cartoon and not a slideshow. `say` is a SHORT joke or reaction (max 2 lines of ~18
+  characters, "\n" between), not a copy of the narration. moods: happy worried shocked think smug. poses: stand point pointl shrug cheer.
+  props: bank house bag bills debt chip globe factory ship fire oil gold. A new prop may be added to Pen.prop() in fin/sketch.py if a topic needs it.
+- Charts (LN, B, N) carry the facts: one simple chart, the key number in red. SL is for short headlines (use at most 1 in 6 shots).
+- Colour names from fineng: WHT/CRM = black ink, GLD = amber (highlighter row in SL), RED_, GRN, BLU, GRY, ORG.
 - Voice: kokoro `am_michael`, speed 1.0 (set in fin/fineng.py; Danish Future uses af_heart). Conversational, contractions, short sentences, numbers spelled out for TTS.
 - Length: > 10:15 (render.py tts exits with FAIL otherwise; aim for ~11-12 min = about 1850-2000 words). One shot <= 26 words (~10 s) so a visual changes at least every 10 s.
 - New video: `cp -r videos/finance_tpl videos/<slug>` (slug = one lowercase word, no hyphen), delete nothing else, then write 4 files in it:
-  1. `<slug>script.py` (exactly one *script.py per folder): `from finhelp import *` then `S = finish([...shots...])`. Copy the structure of videos/southsea/southseascript.py.
-     Shot helpers (fin/finhelp.py): SL slam (big words), N number counter (gold=True = coins), B bars, LN/LC line chart (several shots can continue one chart via k0/k1),
+  1. `<slug>script.py` (exactly one *script.py per folder): `from finhelp import *` then `S = finish([...shots...])`. Use videos/southsea/southseascript.py for the code structure only (it has no SC shots; you must add them).
+     Shot helpers (fin/finhelp.py): SC story scene (see above), SL slam (big words), N number counter (gold=True = coins), B bars, LN/LC line chart (several shots can continue one chart via k0/k1),
      FL flow diagram, ST list that builds up, CP two cards, BB bubble (pop=seconds), TL timeline (<=5 events, short labels), M map (nodk is on by default).
      Keep slam rows short (<= ~18 characters at size 100). Mix kinds: never more than 2 identical kinds in a row where avoidable.
   2. `meta.json`: {"channel":"finance","kind":"history"|"news","title","description","tags","privacy":"public","category":"27","shorts":[3 x {"title","description"}]}
      description and Short descriptions: 1-3 SHORT sentences; NO sources, NO URLs, NO investment-advice line, NO mention of AI.
   3. `shorts.json`: 3 entries {"name":"1 ...","title":["ROW1","ROW2"] (<=14 chars per row),"from":"text in first shot","to":"text in last shot"}; each Short is a contiguous run of shots (30-60 s).
-  4. `thumb.json`: AI portrait prompt (person on the RIGHT, space on the left), seed, big left text lines, optional burst.
+  4. `thumb.json` (hand-drawn, rendered identically in the sandbox, no AI images):
+     {"lines":[["Who pays",210],["this bill?",210,"mark"]], "chart":{"type":"bars","title":"...","items":[["2024",0.1,"0.1%"],...]}, "who":"penny",
+      "mood":"shocked","pose":"shrug", "second":{"who":"host","mood":"worried","pose":"point"}, "prop":null}
+     Max ~6 words in large text; style "" | "mark" (yellow highlighter) | "red". A "line" chart takes {"type":"line","title","values":[...],"end":"$372T"}.
+     Every chart value must be a REAL sourced number (never a made-up curve shape); use bars if you only have 2-4 real points. LOOK at the result: no overlaps.
   Do NOT edit render.py / shorts.py / thumb.py / assemble.sh unless fixing a bug (they are generic; shot durations stay in durs.json).
 - Check before pushing: `python3 -c` import the script (prints words/min estimate), then locally (pip install cairocffi shapely soundfile kokoro-onnx; model files in /root/tts, symlinks as in setup.sh incl. /root/fin and /root/rm -> the video folder):
   `python3 render.py tts` (about 10 min; must print >= 10.25 min), then a contact sheet `python3 render.py sheet 0 32` etc. and LOOK at it for overlapping text.
 - Publish: commit everything incl. an empty `READY` file in the LAST commit and push to main; the workflow renders (60-90 min), uploads when secrets exist, and publishes to branch `out`.
-- Thumbnails: aiface only works on the runner (no network in the Claude sandbox), so the sandbox always shows the fallback graphic.
+- Thumbnails are drawn by thumb.py from thumb.json: run `python3 thumb.py` locally and look at the jpg. (youtube/aiface.py is not used by this channel.)
+- Font: fin/fonts/ComicRelief (SIL OFL); setup.sh installs it on the runner; locally copy it to ~/.fonts and run fc-cache.
 - Finance outputs are published to branch `out-finance` (Denmark outputs stay on `out`), so the two nightly runs cannot overwrite each other. Commit message contains "outputs <slug>".
