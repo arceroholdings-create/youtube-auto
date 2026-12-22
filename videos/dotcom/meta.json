@@ -1,0 +1,14 @@
+{
+ "channel": "finance",
+ "kind": "history",
+ "title": "Is AI the Next Dot-Com Bubble? What 2000 Can Teach Us",
+ "description": "Big tech plans to spend hundreds of billions on AI this year, and people keep asking if it is another dot-com bubble. We go back to 1999 and the telecom crash to see what happened, what is different now, and what nobody knows yet.",
+ "tags": ["dot-com bubble", "AI bubble", "Nasdaq", "Cisco", "telecom crash", "stock market history", "economics explained", "money explained", "finance history", "AI spending"],
+ "privacy": "public",
+ "category": "27",
+ "shorts": [
+  {"title": "The fiber that nobody needed", "description": "In the five years to 2002, US companies spent about 90 billion dollars on fiber-optic cable. Then prices collapsed. Here is how a build-out turned into a bust."},
+  {"title": "Pets.com: gone in nine months", "description": "Pets.com went public in February 2000 and closed in November. A quick look at how fast the dot-com mood turned."},
+  {"title": "Cisco took 25 years to recover", "description": "In March 2000 Cisco was among the world's most valuable companies. Its stock did not close above that high again until December 2025."}
+ ]
+}

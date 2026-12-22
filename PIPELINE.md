@@ -13,5 +13,6 @@ Topics already done: seasons, pterosaur, empire, Harald Bluetooth, Ole Romer, wi
 - fedhike (news) 2026-12-20: The Fed's 9 Dec 2026 rate hike to 4-4.25% and why central banks are tightening. Next finance video: history.
 - weimar (history) 2026-12-21: German hyperinflation of 1923 (reparations, Ruhr occupation, Rentenmark fix).
 - bojhike (news) 2026-12-22: The Bank of Japan's 18 Dec 2026 hike to 1.5% (31-year high), weak yen, July joint US-Japan intervention, carry trade. Next finance video: history.
+- dotcom (history) 2026-12-22: Is AI the next dot-com bubble? The 1999-2002 dot-com and telecom-fibre boom and bust (Nasdaq -78%, Global Crossing, Cisco) versus the 2026 big-tech AI capex plans. Next finance video: news.
 
 Note 2026-12-22: the finance channel switched to the hand-drawn style (see TEMPLATE.md, "Finance channel"). Earlier finance videos used the old dark style; do not copy their scene mix.
