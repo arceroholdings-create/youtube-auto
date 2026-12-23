@@ -1,0 +1,14 @@
+{
+ "channel": "finance",
+ "kind": "news",
+ "title": "The Housing Market Is Frozen. Here's Why.",
+ "description": "US home sales just hit their lowest pace since 2010, yet prices have barely moved. We look at 7% mortgage rates, the Fed's latest hike, and why millions of owners are stuck with a cheap old loan.",
+ "tags": ["housing market", "mortgage rates", "home sales", "lock-in effect", "Federal Reserve", "interest rates", "economics explained", "money explained", "real estate news", "affordability"],
+ "privacy": "public",
+ "category": "27",
+ "shorts": [
+  {"title": "Same house, $800 more a month", "description": "A mortgage at 3% versus 7.15% on the same house adds more than $800 a month in our own example. Here is the math."},
+  {"title": "The golden handcuffs of housing", "description": "About half of US mortgages carry a rate under 4%. Here is why that keeps owners from selling and buyers from buying."},
+  {"title": "A freeze, not a crash", "description": "Home sales are at a 16-year low, but only 3% of November sales were distressed. Here is how this differs from 2008."}
+ ]
+}
