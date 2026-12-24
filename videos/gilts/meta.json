@@ -1,0 +1,14 @@
+{
+ "channel": "finance",
+ "kind": "history",
+ "title": "When the Bond Market Said No",
+ "description": "In September 2022, a surprise UK tax-cut plan sent government bond yields soaring and pushed pension funds toward the edge. We walk through what happened, why the Bank of England stepped in, and what it may say about debt worries today.",
+ "tags": ["bond market", "gilt crisis", "mini-budget", "Liz Truss", "Bank of England", "pension funds", "bond yields", "national debt", "economics explained", "money explained", "financial history", "Treasury yields"],
+ "privacy": "public",
+ "category": "27",
+ "shorts": [
+  {"title": "49 days that shook Britain", "description": "One budget, a crashing pound and an emergency rescue by the central bank. Here is the short version of Britain's 2022 gilt crisis."},
+  {"title": "The pension doom loop", "description": "Pension funds borrowed against government bonds. When prices fell, they had to sell more, and prices fell further."},
+  {"title": "The Bank of England steps in", "description": "On 28 September 2022 the Bank said it would buy gilts at whatever scale was needed. Thirty-year yields dropped by more than 100 basis points that day."}
+ ]
+}
