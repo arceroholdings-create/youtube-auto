@@ -1,0 +1,47 @@
+{
+ "lines": [
+  [
+   "The bond market",
+   150
+  ],
+  [
+   "said",
+   200
+  ],
+  [
+   "NO",
+   330,
+   "mark"
+  ]
+ ],
+ "chart": {
+  "type": "bars",
+  "title": "30-YR GILT YIELD RISE (BP)",
+  "items": [
+   [
+    "23 Sep",
+    30,
+    "+30"
+   ],
+   [
+    "26 Sep",
+    50,
+    "+50"
+   ],
+   [
+    "27 Sep",
+    67,
+    "+67"
+   ]
+  ]
+ },
+ "who": "penny",
+ "mood": "shocked",
+ "pose": "shrug",
+ "second": {
+  "who": "host",
+  "mood": "worried",
+  "pose": "point"
+ },
+ "prop": "bank"
+}
