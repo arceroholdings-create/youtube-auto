@@ -1,0 +1,38 @@
+{
+ "channel": "denmark",
+ "title": "Denmark Is Heating Homes With Leftover Heat From Data Centers",
+ "description": "Denmark is piping the leftover heat from giant computing centers straight into people's radiators, and its old pipe network makes that possible in a way few other places can match. But the same computing boom is straining the power grid so hard that regulators had to step in. Here's how a 1970s heating system became one of Europe's more surprising energy stories.",
+ "tags": [
+  "Denmark",
+  "data centers",
+  "district heating",
+  "Danish Future",
+  "offshore wind",
+  "renewable energy",
+  "energy grid",
+  "Copenhagen",
+  "Odense",
+  "green energy",
+  "climate tech",
+  "infrastructure",
+  "Denmark future",
+  "sustainability",
+  "power grid",
+  "Danish engineering"
+ ],
+ "privacy": "public",
+ "shorts": [
+  {
+   "title": "Denmark's Free Heating Trick",
+   "description": "A tech giant's computing center in Odense is warming thousands of nearby homes with heat that used to just go to waste. Here's how the pipes actually work."
+  },
+  {
+   "title": "Denmark's Grid Meltdown",
+   "description": "Denmark's data center boom grew so fast that requests to join the power grid hit nine times the country's entire peak demand, and regulators had to hit pause."
+  },
+  {
+   "title": "Growing Vegetables With Server Heat",
+   "description": "Denmark's next mega data center won't just heat homes, it's set to warm greenhouses growing vegetables through the winter. Here's the plan."
+  }
+ ]
+}
