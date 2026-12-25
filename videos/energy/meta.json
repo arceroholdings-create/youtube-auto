@@ -1,0 +1,14 @@
+{
+ "channel": "finance",
+ "kind": "news",
+ "title": "The Energy Shock That Won't Go Away",
+ "description": "On 17 December 2026 the European Central Bank raised interest rates for the third time this year. We trace how a war and an oil shock turned into higher prices, and why the ECB chose to hike.",
+ "tags": ["ECB rate hike", "energy shock", "oil prices", "inflation", "Strait of Hormuz", "Christine Lagarde", "euro", "interest rates", "central banks", "economics explained", "money explained", "Brent crude"],
+ "privacy": "public",
+ "category": "27",
+ "shorts": [
+  {"title": "How a war hit Europe's bills", "description": "Strikes on Iran, a stalled strait and oil above 112 dollars. Here is how an oil shock began in 2026."},
+  {"title": "Why raise rates in an oil shock?", "description": "Interest rates cannot produce more oil. So why do central banks hike? The answer is second-round effects."},
+  {"title": "Europe's inflation puzzle", "description": "The economy is weak, yet prices are rising. Here is what the ECB says is behind it."}
+ ]
+}
