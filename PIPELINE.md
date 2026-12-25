@@ -16,5 +16,5 @@ Topics already done: seasons, pterosaur, empire, Harald Bluetooth, Ole Romer, wi
 - dotcom (history) 2026-12-22: Is AI the next dot-com bubble? The 1999-2002 dot-com and telecom-fibre boom and bust (Nasdaq -78%, Global Crossing, Cisco) versus the 2026 big-tech AI capex plans. Next finance video: news.
 - housefreeze (news) 2026-12-23: The frozen US housing market: November 2026 existing-home sales at 3.49M (lowest since July 2010), mortgage rates ~7.15%, the Fed's 9 Dec hike, and the lock-in effect of cheap old mortgages. Next finance video: history.
 - gilts (history) 2026-12-24: The 2022 UK gilt crisis (Truss/Kwarteng mini-budget, LDI pension funds, Bank of England rescue of 28 Sep 2022) as a mirror of today's US debt/bond-yield worry ($40tn debt, $1.05tn interest, 10y yield above 5%). Next finance video: news.
-
+- energy (news) 2026-12-25: The energy shock that won't go away: the ECB's 17 Dec 2026 hike to a 2.75% deposit rate (third of 2026), the Iran-war oil shock behind it (Brent ~$72 -> $112+ in March, Hormuz disruption), euro-area inflation 2.1% -> 4.0% (Oct) -> 3.7% (Nov), the central-bank dilemma, other banks' Dec moves. Next finance video: history.
 Note 2026-12-22: the finance channel switched to the hand-drawn style (see TEMPLATE.md, "Finance channel"). Earlier finance videos used the old dark style; do not copy their scene mix.
