@@ -1,0 +1,7 @@
+{
+ "lines": [["Tariff they",190], ["begged him",190,"mark"], ["to veto",190,"mark"]],
+ "chart": {"type": "bars", "title": "DUTIES / US IMPORTS", "items": [["1929", 13.5, "13.5%"], ["1933", 19.8, "19.8%"], ["2025", 7.7, "7.7%"]]},
+ "who": "penny", "mood": "shocked", "pose": "shrug",
+ "second": {"who": "host", "mood": "worried", "pose": "point"},
+ "prop": null
+}
