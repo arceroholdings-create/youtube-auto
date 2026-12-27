@@ -79,6 +79,8 @@ jobs:
           D=videos/${{ env.VIDEO }}
           mkdir -p /tmp/out && cp "$D"/video.mp4 "$D"/Thumbnail*.jpg "$D"/sheet*.jpg /tmp/out/ 2>/dev/null || true
           [ -d "$D/shorts" ] && cp "$D"/shorts/*.mp4 /tmp/out/ || true
+          # GitHub rejects files over 100 MB: drop the main video from the branch if too big (it stays in the run artifact and on YouTube)
+          if [ -f /tmp/out/video.mp4 ] && [ "$(stat -c%s /tmp/out/video.mp4)" -gt 99000000 ]; then rm /tmp/out/video.mp4; echo "video.mp4 over 99 MB: not pushed to the branch, see the run artifact" > /tmp/out/VIDEO_TOO_BIG.txt; fi
           BR=out; if [ -f "$D/meta.json" ] && grep -q '"channel": *"finance"' "$D/meta.json"; then BR=out-finance; fi
           cd /tmp/out && git init -q -b "$BR" && git add -A
           git -c user.name=github-actions -c user.email=actions@github.com commit -qm "outputs ${{ env.VIDEO }} $GITHUB_RUN_ID"
