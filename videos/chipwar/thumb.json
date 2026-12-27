@@ -1,0 +1,7 @@
+{
+ "lines": [["The chip bill",170],["331 to 0",250,"mark"]],
+ "chart": {"type":"bars","title":"CHIP STOCKS, 22 DEC (MIDDAY, %)","items":[["Lam",8.1,"-8.1"],["Applied",7.9,"-7.9"],["ASML",5.1,"-5.1"],["Nvidia",5.0,"-5.0"]]},
+ "who": "penny", "mood": "shocked", "pose": "shrug",
+ "second": {"who":"host","mood":"worried","pose":"point"},
+ "prop": null
+}

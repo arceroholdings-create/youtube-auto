@@ -1,0 +1,14 @@
+{
+ "channel": "finance",
+ "kind": "news",
+ "title": "The Chip Bill Nobody Voted Against",
+ "description": "Congress passed a sweeping chip export bill 331 to 0, chip stocks fell, and two days later the US and China extended their trade truce. Here is what is in the bill, how China answered, and what is still unknown.",
+ "tags": ["chip export controls", "US China trade truce", "semiconductor stocks", "rare earths", "Nvidia", "ASML", "Lam Research", "Applied Materials", "trade war", "economics explained", "money explained", "financial news"],
+ "privacy": "public",
+ "category": "27",
+ "shorts": [
+  {"title": "331 to 0: the chip bill", "description": "Not one House member voted against it. Here is why chips and rare earths became bargaining chips."},
+  {"title": "What is in the chip bill?", "description": "Top chips barred, machine licences required, and allies told to match. A quick tour of the bill."},
+  {"title": "Why chip stocks fell", "description": "Chip stocks dropped on the day after the House vote. These companies sell a lot to China."}
+ ]
+}
