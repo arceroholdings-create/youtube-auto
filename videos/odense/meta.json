@@ -1,0 +1,36 @@
+{
+ "channel": "denmark",
+ "title": "Denmark Invented the Robot That Works Beside You. Now China Undercuts It.",
+ "description": "A small Danish city invented the cobot: the robot arm safe enough to work right next to a person, no cage required. Today that same city is caught in a brutal price war with Chinese rivals, even as a new AI boom pulls its inventions in a new direction. Here's how Odense got here, and whether it stays ahead.",
+ "tags": [
+  "Denmark",
+  "cobot",
+  "Universal Robots",
+  "Odense",
+  "robotics",
+  "MiR",
+  "Teradyne",
+  "Danish Future",
+  "automation",
+  "physical AI",
+  "manufacturing",
+  "engineering",
+  "infrastructure",
+  "China"
+ ],
+ "privacy": "public",
+ "shorts": [
+  {
+   "title": "The Danish shipyard that became a robot city",
+   "description": "A Danish shipyard shut down in 2012. What grew in its place became one of the world's biggest robotics clusters. Full story on the channel."
+  },
+  {
+   "title": "What actually makes a robot a \"cobot\"?",
+   "description": "A cobot can work right beside a person with no safety cage. Here's the trick hiding in every joint that makes that possible."
+  },
+  {
+   "title": "China is undercutting Denmark's robot industry",
+   "description": "Denmark invented the modern cobot. Now cheaper Chinese rivals are undercutting it hard, and the fightback has landed in German courts."
+  }
+ ]
+}
