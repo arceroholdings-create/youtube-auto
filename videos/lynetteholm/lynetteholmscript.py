@@ -37,7 +37,7 @@ SL("Here's the catch: 'once it's fully built out' means decades. Soil fill is ex
    [("A 50-YEAR",100,W_),("PROJECT,",130,C_),("NOT A 5-YEAR ONE",90,GREY_)],gap=1.0),
 # ---- how big a dig
 B("The scale of dirt involved is enormous. One recent construction phase alone, stages two through four of the landfill, handled about one point seven million cubic meters of dredged seabed material and delivered three and a half million cubic meters of fill. Reporting calls it Denmark's largest land reclamation project ever attempted.",
-  "LANDFILL, STAGES 2-4",[("dredged",1.7,BL),("delivered",3.5,GR)],unit='million m³',fmt='{:,.1f}M',max=4.2,bot="described as Denmark's largest land reclamation project"),
+  "LANDFILL, STAGES 2-4",[("dredged",1.7,BL),("delivered",3.5,GR)],unit='M m³',fmt='{:,.1f}',max=5.0,bot="described as Denmark's largest land reclamation project"),
 SL("The main builder is the Danish firm Per Aarsleff, with Rohde Nielsen handling much of the dredging. Overseeing it all is By and Havn, the same public company that also develops Copenhagen's Nordhavn and Refshaleøen waterfronts.",
    [("BUILT BY",90,GREY_),("AARSLEFF + ROHDE NIELSEN",110,W_)],gap=1.0),
 # ---- the 2026 milestone
