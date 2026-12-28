@@ -1,0 +1,14 @@
+{
+ "channel": "finance",
+ "kind": "history",
+ "title": "The Last Time Oil Shocked the World Twice",
+ "description": "Oil spikes, rising prices and fast rate hikes sound familiar. This is the story of the 1970s oil shocks, the scary word stagflation, and the rate hikes that finally broke inflation.",
+ "tags": ["stagflation", "1970s oil crisis", "1973 oil embargo", "1979 oil shock", "Paul Volcker", "Volcker shock", "inflation history", "Federal Reserve history", "oil prices", "interest rates", "economics explained", "money explained"],
+ "privacy": "public",
+ "category": "27",
+ "shorts": [
+  {"title": "The 1973 oil embargo", "description": "Oil nearly quadrupled in a few months and gas stations ran dry. How the embargo began."},
+  {"title": "What is stagflation?", "description": "Prices rising while jobs vanish. Why that combination trapped central banks."},
+  {"title": "Volcker's Saturday night shock", "description": "On a Saturday night in 1979 the Fed changed its approach, and rates climbed toward 20 percent."}
+ ]
+}
