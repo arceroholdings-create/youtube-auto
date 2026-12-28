@@ -1,0 +1,7 @@
+{
+ "lines": [["Oil shock.",200],["Rate shock.",210,"mark"]],
+ "chart": {"type":"bars","title":"OIL, $ PER BARREL","items":[["1973",2.9,"$2.90"],["Jan 1974",11.65,"$11.65"],["Mid 1979",13,"$13"],["Mid 1980",34,"$34"]]},
+ "who": "penny", "mood": "shocked", "pose": "shrug",
+ "second": {"who":"host","mood":"worried","pose":"point"},
+ "prop": "oil"
+}
