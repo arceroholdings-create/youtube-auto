@@ -1,0 +1,188 @@
+import sys; sys.path.insert(0, '/root/fin'); sys.path.insert(0, '/root/emp')
+from finhelp import *
+
+# Facts (checked 29 Dec 2026). Sources:
+# Bank of England, Monetary Policy Summary and Minutes, December 2026 (MPC meeting ending 16 Dec, announced 17 Dec 2026): Bank Rate held at 4%, vote 5-4.
+#   Hold: Bailey, Breeden, Dhingra, Ramsden, Taylor. Raise to 4.25%: Greene, Lombardelli, Mann, Pill (minutes para 36).
+#   'the evidence since then does not justify a back-to-back increase at this meeting, although a further increase as soon as February is possible'.
+#   Bailey: 'The current level of Bank Rate is appropriate for the moment.' CPI 3.6% in Nov (Oct 3.6%), services 3.7% (Aug 3.4%), 0.3pt below Nov MPR expectation.
+#   Projection: CPI ~3 3/4% in 2027 Q1, peak ~4% mid-2027 vs ~5% in Nov report. Underlying pay ~3.5%. Ofgem cap Jan-Mar 2027 +26% to GBP 2,166.
+#   Mortgage rates +1.2-1.3pt since Feb. GDP +0.7% in Q3, Q4 slower, Dec flash PMI fell sharply. Unemployment 4.7% (3m to Oct). Brent -23%, UK wholesale gas -18% since the Nov report.
+#   'limited evidence of knock-on effects from the energy shock'. Market Participants Survey (closed 4 Dec): median expected a hike. Next decision 4 Feb 2027.
+# Bank Rate table (stockanalysis.com): 18 Dec 2025 cut to 3.75%; held 5 Feb, 19 Mar, 30 Apr, 18 Jun, 30 Jul, 17 Sep; 5 Nov 2026 raised to 4.00%; 17 Dec held.
+# Reuters (khaleejtimes.com copy, 17 Dec): investors saw ~80% chance of a hike (Morningstar says ~75%); sterling fell more than half a cent; 2y gilt yield fell up to 5bp;
+#   futures ~60% for a February hike; Pill: 'missed opportunity'; hike members: policy 'not sufficiently restrictive'.
+# CPI monthly table (stockanalysis.com, reproduces ONS; not checked on ons.gov.uk which blocked the fetch): Jun 2.6, Aug 3.1, Oct 3.6, Nov 3.6.
+# Other banks (earlier research this week): Fed 9 Dec to 4-4.25%; ECB 17 Dec deposit rate 2.75%; BoJ 18 Dec to 1.5%. War on Iran began 28 Feb 2026.
+# OWN KNOWLEDGE (not searched): Ofgem sets the cap every quarter; the Bank has a 2% target; MPC has nine members; a bank rate rise lifts variable and new fixed mortgage rates.
+
+IR = {'Iran': ('d9694f', .3)}
+
+S = finish([
+# ---------------- hook
+SC("On the seventeenth of December, the Bank of England did something investors didn't see coming. It did nothing. And the vote was five to four.",
+   "Nothing?\nReally?", who='penny', mood='shocked', pose='shrug', other=dict(who='host', mood='think', pose='stand'), prop='bank'),
+SC("Prices are above the bank's target, and many expected a hike. So why did it stay put? And what does that mean for your wallet?",
+   "Why wait?", who='host', mood='think', pose='point', other=dict(who='penny', mood='worried', pose='stand'), prop='bills'),
+N("Britain's key interest rate, called Bank Rate, stayed at four percent. Four of the nine people on the committee wanted to raise it.",
+  "BANK OF ENGLAND RATE, 17 DEC 2026", 4.0, '{:.2f}%', "held; the vote was 5 to 4", col=ORG, dur=2.2),
+SC("Quick note. This is an explanation, based on public sources up to the twenty-ninth of December, twenty twenty-six. Where sources disagree, I'll say so.",
+   "Facts, not\nforecasts", who='host', mood='smug', pose='point', other=dict(who='penny', mood='happy', pose='stand')),
+ST("Here's the plan. The decision, how we got here, what's pushing prices up, why the bank paused, who feels it, and what's still unclear.", "IN THIS VIDEO",
+   ["The decision", "How we got here", "Why it paused", "Who feels it", "What's unclear"], num=True, gap=1.0),
+# ---------------- the decision
+SC("Let's start with who decides. Interest rates in Britain are set by the Monetary Policy Committee, nine people who meet about eight times a year.",
+   "Nine people,\none number", who='host', mood='think', pose='point', other=dict(who='penny', mood='think', pose='stand'), prop='bank'),
+M("The meeting ended on the sixteenth of December, and the result came out in London the next day, Thursday the seventeenth.",
+  (-2, 54, 1500), (-2, 53, 1150), marks=[(-0.13, 51.5, GLD, 1.0, 'LONDON')], year='17 DEC 2026'),
+CP("The vote was five to four. Five held: Bailey, Breeden, Dhingra, Ramsden and Taylor. Four wanted a hike: Greene, Lombardelli, Mann and Pill.",
+   ("HOLD AT 4%  (5)", ["Bailey, Breeden", "Dhingra, Ramsden", "and Taylor"], BLU), ("RAISE TO 4.25%  (4)", ["Greene, Lombardelli", "Mann", "and Pill"], RED_), top="THE VOTE", gap=1.2),
+SC("Five to four is a razor-thin margin. One person changing their mind would have meant a hike. That's why this pause feels so fragile.",
+   "One vote\naway", who='penny', mood='shocked', pose='point', other=dict(who='host', mood='think', pose='stand')),
+B("Count them out. Nine members, five for holding rates, four for raising them. That is about as close as a decision gets.", "HOW THE NINE VOTED",
+  [("Hold at 4%", 5, BLU), ("Raise to 4.25%", 4, RED_)], fmt='{:.0f}', max=6, bot="Monetary Policy Committee, 17 Dec 2026"),
+SC("And the markets expected the opposite. Before the meeting, investors saw roughly a seventy-five to eighty percent chance of a hike, depending on the source.",
+   "They bet\non a hike", who='host', mood='worried', pose='point', other=dict(who='penny', mood='worried', pose='stand'), prop='bag'),
+B("Here's the rate. It started this year at three point seven five percent, rose to four in November, and four members wanted four point two five.", "BANK RATE",
+  [("Start of 2026", 3.75, GRN), ("After 5 Nov", 4.0, GLD), ("Four wanted", 4.25, RED_)], fmt='{:.2f}', unit='%', max=4.8, bot="Bank of England Bank Rate"),
+SC("After the decision, sterling slipped about half a cent against the dollar, and two-year government borrowing costs dipped. A small wobble, not a panic.",
+   "A small\nwobble", who='penny', mood='think', pose='shrug', other=dict(who='host', mood='think', pose='point'), prop='bag'),
+SC("So that's the what. Now the how. To understand this pause, we need to rewind a year, to when rates were still falling.",
+   "Rewind.", who='host', mood='happy', pose='point', other=dict(who='penny', mood='cheer', pose='stand')),
+# ---------------- how we got here
+TL("On the eighteenth of December last year, the bank cut to three point seven five. It then held for six meetings, and raised in November.",
+   [('DEC 2025', 'Cut to 3.75%', GRN), ('FEB-SEP 2026', 'Six holds', GRY), ('5 NOV', 'Hike to 4%', RED_), ('17 DEC', 'Hold, 5-4', GLD)], gap=1.6),
+SC("Notice what happened. A year of waiting, then one hike, then a pause. That isn't a bank racing ahead. It's a bank picking its moves carefully.",
+   "Slow and\ncareful", who='penny', mood='think', pose='stand', other=dict(who='host', mood='smug', pose='point')),
+M("Then came the shock. On the twenty-eighth of February, American and Israeli strikes on Iran began a war. Shipping through the Strait of Hormuz was disrupted.",
+  (54, 27, 2600), (54, 27, 2000), marks=[(56.3, 26.5, GLD, 1.2, 'STRAIT OF HORMUZ')], fills=IR, year='MARCH 2026'),
+SC("As far as I know, about a fifth of the world's oil normally passes through that strait. When it's disrupted, oil and gas prices jump everywhere.",
+   "A fifth of\nall oil", who='host', mood='shocked', pose='point', other=dict(who='penny', mood='shocked', pose='stand'), prop='oil'),
+SC("Britain feels this strongly. Many homes use gas for heating, and gas follows the world market. So a faraway war shows up on a home bill.",
+   "War shows\nup on bills", who='penny', mood='worried', pose='shrug', other=dict(who='host', mood='worried', pose='point'), prop='fire'),
+FL("Here's the chain. Fighting disrupts supply, wholesale energy gets pricier, household bills rise, and then costs spread into shops and wages.",
+   [('w', 'WAR IN\nTHE GULF', 330, 540, ORG), ('e', 'ENERGY\nGETS PRICIER', 790, 540, GLD), ('b', 'BILLS AND\nSHOP PRICES', 1250, 540, RED_), ('p', 'PAY\nDEMANDS', 1700, 540, BLU)],
+   [('w', 'e', 'first', 1.5, ORG, -45), ('e', 'b', 'then', 3.0, GLD, -45), ('b', 'p', 'maybe', 4.5, RED_, -45)], top="HOW A WAR REACHES YOUR BILL"),
+SC("That last step is what central bankers fear. If pay and prices chase each other, a short shock can become a long habit.",
+   "The habit\nloop", who='host', mood='worried', pose='point', other=dict(who='penny', mood='worried', pose='stand'), prop='bills'),
+SC("So on the fifth of November, the bank raised rates from three point seven five to four percent. Think of it as insurance against that loop.",
+   "Insurance", who='penny', mood='think', pose='point', other=dict(who='host', mood='think', pose='stand'), prop='bank'),
+SL("That hike is why December was so closely watched. If one rise was insurance, would the bank now buy a second?",
+   [("A SECOND HIKE?", 130, RED_), ("OR A PAUSE?", 130, GLD)], gap=1.0),
+
+# ---------------- the prices
+N("Now the numbers. Official figures put British inflation at three point six percent in November. That is the same as October, and well above the target.",
+  "UK INFLATION, NOV 2026", 3.6, '{:.1f}%', "the Bank's target is 2%", col=RED_, dur=2.4),
+SC("Inflation is the yearly rise in prices. At three point six, what cost a hundred pounds last year now costs about a hundred and three sixty.",
+   "£100 is now\n£103.60", who='host', mood='think', pose='point', other=dict(who='penny', mood='shocked', pose='stand'), prop='bills'),
+B("It dipped to two point six in June, then climbed to three point one in August, and reached three point six in October and November.", "UK INFLATION, MONTHLY",
+  [("Jun 2026", 2.6, GRN), ("Aug 2026", 3.1, GLD), ("Oct 2026", 3.6, RED_), ("Nov 2026", 3.6, RED_), ("Target", 2.0, BLU)], fmt='{:.1f}', unit='%', max=4.4, bot="annual rate; figures per an ONS-based data table"),
+SC("A little good news: economists had expected three point seven for November. The real number came in a touch lower, which may have helped the pause.",
+   "Phew,\nslightly", who='penny', mood='happy', pose='stand', other=dict(who='host', mood='think', pose='point')),
+SC("Another number worries the bank more: services inflation, which tracks things like haircuts, restaurants and repairs, where wages matter most.",
+   "Services\nmatter", who='host', mood='think', pose='point', other=dict(who='penny', mood='think', pose='stand')),
+B("Services inflation was three point seven percent in November, the same as October. In August it was three point four.", "SERVICES INFLATION",
+  [("Aug 2026", 3.4, GLD), ("Oct 2026", 3.7, ORG), ("Nov 2026", 3.7, RED_)], fmt='{:.1f}', unit='%', max=4.4, bot="annual rate; Bank of England"),
+SC("Why does that matter? Services prices follow wages. If they stay high, it hints that pay and prices are chasing each other: that loop again.",
+   "Wages and\nprices", who='penny', mood='worried', pose='shrug', other=dict(who='host', mood='worried', pose='point')),
+SL("So the Bank watches pay. Underlying pay growth is about three and a half percent. That is higher than the inflation target allows.",
+   [("PAY GROWTH:", 100, WHT), ("~3.5%", 200, GLD)], gap=1.0),
+SC("And more is coming. From January, the household energy price cap rises about twenty-six percent, to two thousand, one hundred and sixty-six pounds a year.",
+   "Bills up\n26%", who='host', mood='shocked', pose='point', other=dict(who='penny', mood='shocked', pose='stand'), prop='fire'),
+SC("Ofgem, the regulator, resets the cap every three months. It limits the price per unit, so your bill still depends on how much you use.",
+   "A cap,\nnot a freeze", who='penny', mood='think', pose='point', other=dict(who='host', mood='think', pose='stand'), prop='bills'),
+N("The bank itself says household energy costs are still set to increase materially, even though petrol and diesel prices have eased. That's the January bill landing.",
+  "ENERGY PRICE CAP, JAN-MAR 2027", 26, 'up about {:.0f}%', "to £2,166 a year", col=ORG, dur=2.2),
+# ---------------- why the pause
+SC("So prices are up and bills are rising. Why not hike? Because the bank's own forecast got better in the weeks since November. Here's what changed.",
+   "What\nchanged?", who='host', mood='think', pose='point', other=dict(who='penny', mood='think', pose='stand')),
+CP("Since the bank's November forecast, oil is down about twenty-three percent and British wholesale gas is down about eighteen. Still above pre-war levels, though.",
+   ("SINCE NOVEMBER", ["Oil: down about 23%", "UK gas: down about 18%"], GRN), ("BUT STILL", ["Above pre-war levels", "Bills lag behind"], RED_), top="ENERGY PRICES", gap=1.3),
+B("As a result, the bank now expects inflation to peak near four percent in the middle of next year. Last month it said near five.", "BANK OF ENGLAND PEAK INFLATION FORECAST",
+  [("Nov report", 5.0, ORG), ("Dec report", 4.0, GLD), ("Target", 2.0, GRN)], fmt='{:.0f}', unit='%', max=5.8, bot="approximate; peak expected mid-2027"),
+SC("That's a big revision. A peak around four rather than five means less urgency. It's still twice the target, though, so nobody is celebrating.",
+   "Lower peak,\nnot low", who='penny', mood='think', pose='shrug', other=dict(who='host', mood='think', pose='point')),
+SC("The bank also said there was limited evidence of knock-on effects from the energy shock. In plain words: the loop hasn't clearly started.",
+   "No loop\nyet", who='host', mood='think', pose='point', other=dict(who='penny', mood='happy', pose='stand')),
+B("Pay backs that up. Private pay rose three percent, and the bank's contacts see next year's deals at three point two to three point six.", "PAY GROWTH, PRIVATE SECTOR",
+  [("3 months to Oct", 3.0, BLU), ("2027 deals (low)", 3.2, GLD), ("2027 deals (high)", 3.6, ORG)], fmt='{:.1f}', unit='%', max=4.2, bot="regular pay; Bank agents' survey"),
+N("Britain's economy grew zero point seven percent in the third quarter, in line with the bank's November projection.",
+  "UK GDP, Q3 2026", 0.7, '+{:.1f}%', "growth on the previous quarter", col=GRN, dur=2.0),
+SC("But October was flat, and the bank expects slower growth in the final months of the year.",
+   "Growth is\nfading", who='penny', mood='worried', pose='stand', other=dict(who='host', mood='worried', pose='point'), prop='factory'),
+SC("A business survey called the PMI fell sharply in December's early reading. That's a hint that firms are getting nervous, which is one reason for caution.",
+   "Firms are\nnervous", who='host', mood='worried', pose='shrug', other=dict(who='penny', mood='worried', pose='stand'), prop='factory'),
+N("Jobs are holding up, for now. Unemployment was four point seven percent in the three months to October, according to the bank's summary of official data.",
+  "UK UNEMPLOYMENT, 3 MONTHS TO OCT", 4.7, '{:.1f}%', "labour force survey", col=ORG, dur=2.2),
+SC("Governor Andrew Bailey summed up the majority view like this: the current level of Bank Rate is appropriate for the moment.",
+   "For the\nmoment", who='penny', mood='think', pose='point', other=dict(who='host', mood='smug', pose='stand'), prop='bank'),
+SC("The committee's wording was careful: the evidence since November does not justify a back-to-back increase at this meeting. Notice the words: back-to-back, and this meeting.",
+   "Not\nback-to-back", who='host', mood='think', pose='point', other=dict(who='penny', mood='think', pose='stand')),
+CP("The majority wanted more evidence, and a fresh forecast in February. The minority argued the opposite: that waiting was risky.",
+   ("WAIT (5)", ["Peak forecast is lower", "Energy prices eased", "Fresh forecast in Feb"], BLU), ("ACT NOW (4)", ["Policy not tight enough", "Services still high", "Wages could follow"], RED_), top="THE TWO SIDES", gap=1.3),
+SC("The four who wanted a hike reportedly judged policy not restrictive enough. Huw Pill reportedly called the pause a missed opportunity.",
+   "Missed\nchance?", who='penny', mood='shocked', pose='point', other=dict(who='host', mood='worried', pose='stand')),
+SC("Even some who voted hold sound uneasy. Reuters reports that Dave Ramsden thinks at least one more hike is probably needed, possibly as soon as February.",
+   "Holders\nare uneasy", who='host', mood='think', pose='shrug', other=dict(who='penny', mood='think', pose='stand')),
+# ---------------- who feels it
+SL("Now to real people. A rate of four percent isn't a number on a screen. It's a monthly payment.",
+   [("NOT JUST A NUMBER", 100, WHT), ("A MONTHLY PAYMENT", 100, GLD)], gap=1.0),
+
+N("Since February, the bank says quoted mortgage rates have risen by more than a full percentage point. Roughly one point two to one point three.",
+  "MORTGAGE RATES SINCE FEB", 1.25, '+{:.2f} pts', "range 1.2 to 1.3; Bank of England", col=RED_, dur=2.2),
+SC("How it works: if your mortgage floats with the bank's rate, it moves quickly. If you're on a fixed deal, nothing changes until the deal ends.",
+   "Fixed or\nfloating?", who='host', mood='think', pose='point', other=dict(who='penny', mood='think', pose='stand'), prop='house'),
+SC("So the pain arrives in waves. Borrowers whose fixed deals expire soon face a jump. That's why a pause, even a fragile one, matters to them.",
+   "Waves of\npain", who='penny', mood='worried', pose='shrug', other=dict(who='host', mood='worried', pose='point'), prop='house'),
+CP("Savers and borrowers feel the same decision in opposite ways. Higher rates mean costlier loans, but better returns on deposits.",
+   ("BORROWERS", ["Loans cost more", "Floating rates reprice", "Fixed deals reset later"], RED_), ("SAVERS", ["Deposits can pay more", "Cash earns a bit more"], GRN), top="WHO FEELS A HIGHER RATE", gap=1.3),
+SC("Businesses feel it too. Borrowing for a shop, a machine or a hire costs more, and firms facing slower sales may delay investing.",
+   "Firms wait", who='host', mood='think', pose='point', other=dict(who='penny', mood='worried', pose='stand'), prop='factory'),
+SC("Then there's the energy bill. Even with rates on hold, a twenty-six percent rise in the price cap lands in January. A pause doesn't pause that.",
+   "January\nbills", who='penny', mood='shocked', pose='point', other=dict(who='host', mood='worried', pose='stand'), prop='bills'),
+N("The bank's own forecast still has indirect energy effects adding about seven tenths of a point to inflation by the middle of next year.",
+  "INDIRECT ENERGY EFFECTS ON INFLATION", 0.7, '+{:.1f} pts', "by mid-2027; Bank of England", col=ORG, dur=2.2),
+
+SL("The squeeze, in one picture. Higher bills. Higher mortgage payments. Slower growth. And the central bank pausing between them.",
+   [("BILLS UP", 110, RED_), ("MORTGAGES UP", 110, ORG), ("GROWTH SLOWS", 110, WHT)], gap=1.0),
+# ---------------- the world
+SC("Britain isn't alone. The Federal Reserve raised its range to four to four and a quarter percent on the ninth of December.",
+   "Fed hiked", who='host', mood='think', pose='point', other=dict(who='penny', mood='shocked', pose='stand'), prop='bank'),
+B("The European Central Bank lifted its deposit rate to two point seven five on the seventeenth. Japan's bank went to one point five the next day.", "CENTRAL BANK RATES, DEC 2026",
+  [("Japan", 1.5, BLU), ("Euro area", 2.75, GLD), ("US (top)", 4.25, ORG), ("UK", 4.0, RED_)], fmt='{:.2f}', unit='%', max=5.0, bot="policy rates after December decisions"),
+SC("So the Bank of England is the odd one out this week. The others moved; Britain paused. That's part of why the decision made headlines.",
+   "Odd one\nout", who='penny', mood='think', pose='shrug', other=dict(who='host', mood='think', pose='point')),
+# ---------------- what's unclear
+SC("What happens next? The bank said the evidence does not justify a back-to-back increase now, but a further increase as soon as February is possible.",
+   "February\nis live", who='host', mood='worried', pose='point', other=dict(who='penny', mood='worried', pose='stand'), prop='bank'),
+TL("The next decision is on the fourth of February, with a new forecast. Energy prices, pay deals and January's bills could swing it.",
+   [('4 FEB', 'Next decision', RED_), ('ENERGY', 'Oil and gas prices', ORG), ('PAY', 'Wage deals', BLU), ('JAN', 'Price cap rise', GLD)], gap=1.6),
+N("After the decision, financial markets put the chance of a February hike at around sixty percent, Reuters reported. That's a guess by traders, not a promise.",
+  "MARKET ODDS OF A FEB HIKE", 60, 'about {:.0f}%', "per Reuters; not a forecast", col=ORG, dur=2.2),
+SC("Notice how fragile that is. Odds like that swing with every data point. One surprise on prices or jobs, and it could be forty, or eighty.",
+   "Odds swing", who='penny', mood='think', pose='shrug', other=dict(who='host', mood='think', pose='point')),
+ST("And there's fog around all this. These are the things that could move the decision, and none of them is in the bank's control.", "WHAT COULD MOVE IT",
+   ["The war and shipping", "Oil and gas prices", "Pay deals", "What people expect"], num=False, gap=1.2),
+
+SC("The war's path is the biggest unknown. A ceasefire, or more disruption, would move oil, then gas, then bills, then the bank's decision.",
+   "Everything\nlinks back", who='penny', mood='worried', pose='stand', other=dict(who='host', mood='think', pose='point'), prop='oil'),
+FL("Expectations matter too. If people assume prices keep rising, they ask for more pay and firms raise prices, which can make it come true.",
+   [('x', 'PEOPLE EXPECT\nHIGHER PRICES', 380, 540, ORG), ('y', 'PAY DEMANDS,\nPRICE RISES', 960, 540, GLD), ('z', 'IT COMES\nTRUE', 1540, 540, RED_)],
+   [('x', 'y', 'they act', 1.5, ORG, -45), ('y', 'z', 'so it happens', 3.0, GLD, -45)], top="EXPECTATIONS"),
+
+SC("Central bankers call that anchoring. The two percent target is the anchor, and a pause is only safe if people still believe in it.",
+   "Keep the\nanchor", who='penny', mood='think', pose='point', other=dict(who='host', mood='smug', pose='stand'), prop='bank'),
+CP("Both sides have a case. Pausing avoids hurting a slowing economy; hiking protects the target. Neither is certain, hence the five to four split.",
+   ("PAUSE", ["Eases pressure on borrowers", "Avoids over-tightening", "Wait for data"], BLU), ("HIKE", ["Protects the 2% target", "Stops expectations drifting", "Cheaper than waiting"], RED_), top="THE TRADE-OFF", gap=1.3),
+SC("Zoom out. In a year, the bank went from cutting to hiking to pausing, and the energy shock drove the last two moves.",
+   "Same shock,\nthree moves", who='host', mood='think', pose='point', other=dict(who='penny', mood='think', pose='stand')),
+SC("That's the real lesson. Central banks can influence demand, but not oil. They can only decide how much pain to accept while a shock plays out.",
+   "Can't pump\noil", who='penny', mood='shocked', pose='shrug', other=dict(who='host', mood='think', pose='point'), prop='oil'),
+ST("To recap. The bank held at four percent, five to four. Prices are above target, bills are about to jump, and the forecast peak got lower.", "RECAP",
+   ["Held at 4%, vote 5 to 4", "Inflation 3.6%, target 2%", "Energy cap up 26% in January", "Forecast peak lowered to ~4%"], num=False, gap=1.0),
+
+SC("One last thing. This video explains what happened and why. It's not investment advice, and nobody here can tell you what will happen in February.",
+   "Not advice!", who='host', mood='smug', pose='point', other=dict(who='penny', mood='happy', pose='stand')),
+SC("That's the story. For the other central banks facing this shock, see our videos on the Fed, the ECB and Japan. See you next time.",
+   "See you\nsoon!", who='penny', mood='cheer', pose='cheer', other=dict(who='host', mood='happy', pose='stand')),
+])

@@ -1,0 +1,14 @@
+{
+ "channel": "finance",
+ "kind": "news",
+ "title": "The Bank That Said No: Why Britain's Rates Stayed Put",
+ "description": "On 17 December the Bank of England held rates at 4 percent by a single vote, even though prices are still rising too fast. Here is why it paused, who feels it, and what could change in February.",
+ "tags": ["Bank of England", "interest rates", "UK inflation", "Bank Rate", "energy price cap", "mortgage rates", "UK economy", "Andrew Bailey", "central banks", "inflation explained", "economics explained", "money explained"],
+ "privacy": "public",
+ "category": "27",
+ "shorts": [
+  {"title": "Britain's rate decision: 5 to 4", "description": "One vote kept rates unchanged. How the Bank of England's committee split."},
+  {"title": "Inflation vs the 2% target", "description": "Prices are rising 3.6 percent a year. What the Bank is watching."},
+  {"title": "Energy bills jump 26%", "description": "The household price cap rises in January. Why the Bank still paused."}
+ ]
+}

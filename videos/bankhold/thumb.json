@@ -1,0 +1,7 @@
+{
+ "lines": [["Rates stay.",200],["By ONE vote.",190,"mark"]],
+ "chart": {"type":"bars","title":"MPC VOTE, 17 DEC","items":[["Hold",5,"5"],["Raise",4,"4"]]},
+ "who": "penny", "mood": "shocked", "pose": "shrug",
+ "second": {"who":"host","mood":"worried","pose":"point"},
+ "prop": null
+}
