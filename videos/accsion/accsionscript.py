@@ -35,7 +35,7 @@ SL("Even so, estimates still put this one factory at somewhere between two and f
 SL("Here's the part that makes cement genuinely hard to fix. Only about half the CO2 comes from burning fuel to heat the kiln. The other half comes from the chemistry itself: heating limestone to make clinker releases carbon dioxide as a byproduct, no matter what fuel lights the furnace.",
    [("HALF FUEL.",110,W_),("HALF CHEMISTRY.",120,Y_)],gap=1.0),
 FLW("Limestone and chalk go into a kiln heated past fourteen hundred fifty degrees Celsius. What comes out is clinker, the raw ingredient of cement, plus carbon dioxide from two separate sources at once: the fuel burned, and the rock itself breaking down as it heats.",
-    "HOW A KILN MAKES CO2 TWICE",[("LIMESTONE + CHALK",BL),("KILN, 1450°C",Y_),("CLINKER OUT",C_),("CO2: FUEL + ROCK",GR)],gap=.95),
+    "HOW A KILN MAKES CO2 TWICE",[("LIMESTONE",BL),("KILN, 1450°C",Y_),("CLINKER OUT",C_),("FUEL + ROCK",GR)],gap=.95),
 SL("One fix the company already sells is a cement blend called FutureCem, with roughly thirty percent less clinker, and so a smaller climate footprint, on the market in Denmark since twenty twenty-one. Early sales ran well below what was planned, so the company cut prices to push it, with a goal of selling it right across Europe by twenty thirty.",
    [("FUTURECEM:",90,GREY_),("30% LESS CLINKER",110,GR)],gap=1.0),
 # ---- why CCS now
@@ -50,7 +50,7 @@ N("Under the contract Aalborg Portland signed with the Danish state, it's commit
   "CONTRACTED CAPTURE VOLUME",1.25,'{:.2f}M t/yr',"under a 15-year state contract, starting 2030",col=Y_,dur=2.2),
 # ---- funding
 B("The money backing this splits across two pots. The European Union's Innovation Fund already committed roughly one point six billion kroner, about two hundred twenty million euros, toward building the capture plant itself. On top of that, Denmark's own state contract can pay out up to sixteen and a half billion kroner, something like two and a half billion US dollars, over those fifteen years.",
-  "WHO'S PAYING",[("EU Innovation Fund",1.6,BL),("Danish state contract (up to)",16.5,Y_)],unit='bn DKK',fmt='{:,.1f}',max=18,bot="EU grant funds the plant; Danish contract pays per tonne captured"),
+  "WHO'S PAYING",[("EU Innovation Fund",1.6,BL),("Danish state deal",16.5,Y_)],unit='bn DKK',fmt='{:,.1f}',max=18,bot="EU grant funds the plant; Danish deal pays per tonne captured, up to the cap"),
 SL("Do some quick, rough math on just that state contract, and it works out to something like eight hundred eighty kroner of public support for every single tonne of CO2 captured, back of an envelope, not an official figure. That's roughly the price Denmark is effectively willing to pay to keep this plant's carbon out of the sky.",
    [("~880 KR",130,Y_),("PER TONNE CAUGHT",100,W_)],gap=1.1),
 SL("That state money comes out of a much bigger pool: twenty-eight point seven billion kroner Denmark set aside specifically to pay companies for capturing and storing carbon, across several industries, not just cement.",
