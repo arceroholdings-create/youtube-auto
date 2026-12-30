@@ -1,0 +1,7 @@
+{
+ "lines": [["Remember",190],["2008?",230,"mark"]],
+ "chart": {"type":"bars","title":"HOME SALES, MILLION A YEAR","items":[["Jul 2010",3.45,"3.45M"],["Oct 2026",3.72,"3.72M"],["Nov 2026",3.49,"3.49M"]]},
+ "who": "penny", "mood": "shocked", "pose": "shrug",
+ "second": {"who":"host","mood":"worried","pose":"point"},
+ "prop": "house"
+}
