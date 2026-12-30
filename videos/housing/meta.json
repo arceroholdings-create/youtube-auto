@@ -1,0 +1,14 @@
+{
+ "channel": "finance",
+ "kind": "history",
+ "title": "The Housing Crash That Nearly Broke the World",
+ "description": "US home sales just hit their lowest level since 2010, so people are asking about 2008. Here is how ordinary home loans turned into a global crisis, and what looks different today.",
+ "tags": ["housing crash", "2008 financial crisis", "subprime mortgages", "Lehman Brothers", "housing market", "existing home sales", "mortgage rates", "Federal Reserve", "Great Recession", "economics explained", "money explained", "financial history"],
+ "privacy": "public",
+ "category": "27",
+ "shorts": [
+  {"title": "Home sales hit a 16-year low", "description": "Sales just fell to their lowest rate since 2010. Is it 2008 again?"},
+  {"title": "The loan machine behind 2008", "description": "How home loans were bundled and sold to investors around the world."},
+  {"title": "The weekend Lehman fell", "description": "On 15 September 2008 the biggest bankruptcy in US history shook the world."}
+ ]
+}
