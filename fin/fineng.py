@@ -115,9 +115,9 @@ def num(a, fr, t, u, d, P):
 def line(a, fr, t, u, d, P):
     fbg(a, fr, t); p = Pen(fr.c, t)
     X0, X1, Y0, Y1 = 560, 1720, 780, 300
-    pts = P['pts']; xmin, xmax = P.get('xmin', pts[0][0]), P.get('xmax', pts[-1][0]); ymax = P['ymax']; fmt = P.get('fmt', '{:,.0f}')
+    pts = P['pts']; xmin, xmax = P.get('xmin', pts[0][0]), P.get('xmax', pts[-1][0]); ymax = P['ymax']; ymin = P.get('ymin', 0); fmt = P.get('fmt', '{:,.0f}')
     sx = lambda x: X0 + (X1 - X0) * (x - xmin) / (xmax - xmin)
-    sy = lambda y: Y0 - (Y0 - Y1) * y / ymax
+    sy = lambda y: Y0 - (Y0 - Y1) * (y - ymin) / (ymax - ymin)
     heading(p, fr, t, P['top'], 160, 54)
     for yv in P.get('yt', []):
         fr.line([(X0, sy(yv)), (X1, sy(yv))], INK, 2, .14); p.text(fmt.format(yv), X0 - 20, sy(yv) + 12, 34, GRY, anchor='r', bold=False)
