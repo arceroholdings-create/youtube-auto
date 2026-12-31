@@ -14,7 +14,12 @@ except Exception as e: print('aiface failed',e)
 print('AI PORTRAIT' if im is not None else 'FALLBACK GRAPHIC')
 if im is not None:
     img=im.resize((W,H),Image.LANCZOS).convert('RGBA')
-    sh=np.array(img).astype(np.float32); g=np.clip(1-np.arange(W)/(W*.55),0,1)[None,:,None]
+    # shift the generated portrait rightward: the model often places the face closer to
+    # center than the prompt asked for, which lets text/starburst clip into it. Keep only
+    # the left 55% of the frame and rescale it to full width, so remaining content (the
+    # face) is magnified and pushed well clear of the left text block and the starburst.
+    cw=img.crop((0,0,int(W*0.55),H)); img=cw.resize((W,H),Image.LANCZOS)
+    sh=np.array(img).astype(np.float32); g=np.clip(1-np.arange(W)/(W*.5),0,1)[None,:,None]
     sh[...,:3]*=(1-.6*g); img=Image.fromarray(sh.astype(np.uint8))
 else:
     yy,xx=np.mgrid[0:H,0:W]; t=yy/H
