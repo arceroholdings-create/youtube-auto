@@ -1,0 +1,7 @@
+{
+ "lines": [["The dollar",200],["is BACK",250,"mark"]],
+ "chart": {"type":"line","title":"DOLLAR INDEX, 2026","values":[98.24,95.84,100.46,98.83,106.47],"end":"106.5"},
+ "who": "penny", "mood": "shocked", "pose": "shrug",
+ "second": {"who":"host","mood":"think","pose":"point"},
+ "prop": "bills"
+}

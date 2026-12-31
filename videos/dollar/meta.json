@@ -1,0 +1,14 @@
+{
+ "channel": "finance",
+ "kind": "news",
+ "title": "The Dollar's Surprise Comeback",
+ "description": "The US dollar is heading for its best year since 2022 while the euro slides. Here is why it is rising, who it helps, who it hurts, and what nobody knows yet.",
+ "tags": ["US dollar", "dollar index", "DXY", "strong dollar", "Federal Reserve", "rate hike", "euro", "yen", "emerging markets", "currency", "exchange rates", "economics explained", "money explained", "finance news"],
+ "privacy": "public",
+ "category": "27",
+ "shorts": [
+  {"title": "The dollar's best year since 2022", "description": "Last year the dollar sank. This year it is surging. What changed?"},
+  {"title": "Why Fed hikes lift the dollar", "description": "Higher US rates pay more, so investors buy dollars. A simple explanation."},
+  {"title": "The euro's rough year", "description": "The euro is down about 9% against the dollar in 2026, its worst year since 2015."}
+ ]
+}
