@@ -1,0 +1,7 @@
+{
+ "lines": [["Asia's",200],["1997 crash",230,"mark"]],
+ "chart": {"type":"bars","title":"AT THE LOWS VS THE DOLLAR","items":[["Rupiah",0.8,"-80%"],["Won",0.5,"-50%"],["Baht",0.5,"-50%"],["Ringgit",0.4,"-40%"]]},
+ "who": "penny", "mood": "shocked", "pose": "shrug",
+ "second": {"who":"host","mood":"worried","pose":"point"},
+ "prop": null
+}

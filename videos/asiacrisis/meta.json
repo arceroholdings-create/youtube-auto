@@ -1,0 +1,14 @@
+{
+ "channel": "finance",
+ "kind": "history",
+ "title": "The Currency Crash That Shook Asia",
+ "description": "In 1997, one small currency cracked and a crisis swept across Asia. Here is what happened, why it keeps being compared with today's strong dollar, and what nobody knows yet.",
+ "tags": ["Asian financial crisis", "1997 crisis", "Thai baht", "currency crisis", "strong dollar", "IMF", "emerging markets", "rupiah", "South Korea", "financial history", "economics explained", "money explained", "finance history"],
+ "privacy": "public",
+ "category": "27",
+ "shorts": [
+  {"title": "The crash that shook Asia", "description": "A run on one small currency in 1997 became a crisis across a whole region."},
+  {"title": "The day the baht broke", "description": "On 2 July 1997 Thailand let its currency float. Within weeks, the dominoes fell."},
+  {"title": "Is it 1997 again?", "description": "A strong dollar and weak Asian currencies bring back old memories. What is the same, and what is different?"}
+ ]
+}
