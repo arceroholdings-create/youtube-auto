@@ -1,0 +1,35 @@
+{
+ "channel": "denmark",
+ "title": "500 Robots Sold. One Danish Robot Maker Still Went Bankrupt.",
+ "description": "Two Danish companies both built robots to weed fields without chemicals. By 2026 one had sold hundreds of machines worldwide, and the other was bankrupt. We dig into why the same idea went two very different ways.",
+ "tags": [
+  "Denmark",
+  "Danish Future",
+  "agricultural robots",
+  "farm robots",
+  "FarmDroid",
+  "Agrointelli",
+  "robotics",
+  "autonomous farming",
+  "agtech",
+  "engineering",
+  "startups",
+  "precision agriculture",
+  "innovation"
+ ],
+ "privacy": "public",
+ "shorts": [
+  {
+   "title": "The solar robot that weeds itself",
+   "description": "A Danish robot plants every seed, remembers the spot, then comes back to weed it without any spray. Here's how it actually works."
+  },
+  {
+   "title": "This Danish robot maker went bankrupt",
+   "description": "It had working technology and millions in funding, then it collapsed anyway. What actually happened to Agrointelli's Robotti."
+  },
+  {
+   "title": "Why one robot startup survives and another doesn't",
+   "description": "Two Danish companies built farm robots. One is thriving, one went bust. Here's what might actually explain the difference."
+  }
+ ]
+}
