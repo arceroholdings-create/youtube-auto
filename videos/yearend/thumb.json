@@ -1,0 +1,7 @@
+{
+ "lines": [["Money got",200],["EXPENSIVE",230,"mark"]],
+ "chart": {"type":"bars","title":"2-YEAR TREASURY YIELD","items":[["Jan 2026",3.5,"3.5%"],["31 Dec",4.99,"4.99%"]]},
+ "who": "penny", "mood": "shocked", "pose": "shrug",
+ "second": {"who":"host","mood":"worried","pose":"point"},
+ "prop": null
+}

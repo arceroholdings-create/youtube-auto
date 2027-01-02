@@ -1,0 +1,14 @@
+{
+ "channel": "finance",
+ "kind": "news",
+ "title": "2026: The Year Money Got Expensive",
+ "description": "Stocks barely rose in 2026, yet bond yields jumped above 5%, oil soared and gold fell. Here is what happened, why, and what nobody knows yet.",
+ "tags": ["2026 stock market", "year in review", "Treasury yields", "10-year yield", "Federal Reserve", "rate hikes", "oil prices", "gold price", "S&P 500", "dollar", "inflation", "economics explained", "money explained", "finance news"],
+ "privacy": "public",
+ "category": "27",
+ "shorts": [
+  {"title": "The weakest stock year since 2022", "description": "Stocks rose about 6% in 2026 but ended with four losing months in a row. Here is the scoreboard."},
+  {"title": "Why the 10-year yield topped 5%", "description": "A quick explainer on Treasury yields and why they ended 2026 above 5%."},
+  {"title": "Why gold fell 17% in 2026", "description": "Gold hit a record in January and then lost 17% over the year. One common explanation."}
+ ]
+}
