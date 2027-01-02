@@ -7,9 +7,10 @@ Fn=lambda s:ImageFont.truetype('/usr/share/fonts/opentype/inter/InterDisplay-Bla
 im=None
 try:
     from aiface import portrait
-    im=portrait("photorealistic close-up portrait of a shocked amazed Danish farmer, face in sharp focus looking straight at the camera, mouth open, "
-                "weathered green work jacket, face and shoulders filling the right half of the frame, blurred autonomous seeding robot and green crop field behind, "
-                "dramatic bright rim light, empty space on the left",seed=42)
+    im=portrait("photorealistic upper-body portrait of a shocked amazed Danish farmer, entire head fully in frame with headroom above the hair, "
+                "both eyes wide open and clearly visible, full face from forehead to chin in sharp focus looking straight at the camera, mouth open, "
+                "weathered green work jacket, head and shoulders centered in the right half of the frame, blurred autonomous seeding robot and green crop field behind, "
+                "dramatic bright rim light, empty space on the left",seed=7)
 except Exception as e: print('aiface failed',e)
 print('AI PORTRAIT' if im is not None else 'FALLBACK GRAPHIC')
 if im is not None:
